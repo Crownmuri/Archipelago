@@ -556,6 +556,11 @@ class ItemID(IntEnum):
     ChakramBundle  = 916  # grant 1 chakram ammo
     BombBundle     = 917  # grant 3 bomb ammo
 
+    DamageTrap    = 921  # "Divine Retribution"
+    DashTrap      = 922  # "Gale Fumbula"
+    IceTrap       = 923  # "Stinky Shoes"
+    KnockbackTrap = 924  # "Knockback Trap"
+
     # -------------------------------------------------------------------------
     # Pot Filler (internal IDs, one per Pot location)
     # -------------------------------------------------------------------------

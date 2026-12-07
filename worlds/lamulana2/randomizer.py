@@ -1810,9 +1810,11 @@ class LM2RandomizerCore:
         return result
 
     def _is_glosspot_own(self, loc) -> bool:
-        """This player's glossary ROM (2000-2251), pot filler (1001-1307) or
-        Guardian Soul (610-618), any location. None of these has an in-game
-        item/flag, so they ride the per-location sheet-31 placeholder."""
+        """This player's glossary ROM (2000-2251), pot filler (1001-1307),
+        Guardian Soul (610-618) or AP trap (921-924), any location. None of
+        these has an in-game item/flag, so they ride the per-location sheet-31
+        placeholder. (Traps: the server never echoes own items, so the client
+        fires them on check via the scout / own_placeholder_items.)"""
         if loc.item is None or loc.item.player != self.player:
             return False
         code = getattr(loc.item, "code", None)
@@ -1820,7 +1822,8 @@ class LM2RandomizerCore:
             return False
         gid = code - BASE_ITEM_ID
         return ((2000 <= gid <= 2251) or (1001 <= gid <= 1307)
-                or (int(ItemID.FafnirSoul) <= gid <= int(ItemID.HelSoul)))
+                or (int(ItemID.FafnirSoul) <= gid <= int(ItemID.HelSoul))
+                or (int(ItemID.DamageTrap) <= gid <= int(ItemID.KnockbackTrap)))
 
     def get_starting_items(self) -> List[ItemID]:
         """

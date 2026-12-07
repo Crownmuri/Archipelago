@@ -473,6 +473,17 @@ def create_item(world, name: str, game_id: Optional[int] = None) -> Item:
             player=world.player,
         )
 
+    # Traps: same reasoning as the filler branch above (item_links, plando,
+    # panic recovery all mint by name).
+    if name in AP_TRAP_NAMES:
+        trap_id = next(iid for n, iid, _ in AP_TRAPS if n == name)
+        return Item(
+            name=name,
+            classification=ItemClassification.trap,
+            code=BASE_ITEM_ID + int(trap_id),
+            player=world.player,
+        )
+
     gid = _game_id_for_name(name)
     if gid is None:
         raise KeyError(f"No item def found for name: {name}")
@@ -790,6 +801,20 @@ AP_FILLER: list[tuple[str, ItemID]] = [
 
 AP_FILLER_NAMES: frozenset[str] = frozenset(name for name, _ in AP_FILLER)
 
+# AP traps (921-924). Like AP_FILLER they have no ItemDef: they are minted
+# straight from this table. (Unrelated to ids.TRAP_ITEM_IDS, which is the
+# internal FakeItem filler family.) The option attribute is the trap's
+# relative weight in the trap_percentage share of the filler top-up.
+AP_TRAPS: list[tuple[str, ItemID, str]] = [
+    ("Divine Retribution", ItemID.DamageTrap,    "damage_trap_weight"),
+    ("Gale Fumbula",       ItemID.DashTrap,      "dash_trap_weight"),
+    ("Stinky Shoes",       ItemID.IceTrap,       "ice_trap_weight"),
+    ("Knockback Trap",     ItemID.KnockbackTrap, "knockback_trap_weight"),
+]
+
+AP_TRAP_NAMES: frozenset[str] = frozenset(name for name, _, _ in AP_TRAPS)
+AP_TRAP_GAME_IDS: frozenset[int] = frozenset(int(iid) for _, iid, _ in AP_TRAPS)
+
 FILLER_DISTRIBUTION = [
     ("1 Coin", 15), ("10 Coins", 20), ("30 Coins", 15),
     ("50 Coins", 6), ("80 Coins", 3), ("100 Coins", 1),
@@ -901,6 +926,13 @@ def build_pot_filler_pool(world) -> list[Item]:
     for loc_id, reward in POT_REWARD_BY_LOC.items():
         if POT_POOL_BY_LOC.get(loc_id) not in enabled:
             continue
+        # Low-value pot rewards may become a trap instead (1:1 swap, so the
+        # item/location count stays balanced). Runs before the local pot share
+        # is taken, so locally held pots can hold traps too.
+        trap = _roll_trap(world) if reward in POT_TRAP_ELIGIBLE else None
+        if trap is not None:
+            pool.append(trap)
+            continue
         item_id = next(iid for n, iid in AP_FILLER if n == reward)
         pool.append(Item(
             name=reward,
@@ -929,6 +961,36 @@ def build_pre_filler(world) -> Item:
         code=BASE_ITEM_ID + int(item_id),
         player=world.player,
     )
+
+
+# Pot rewards that trap_percentage may turn into a trap. Pot 30/50/80/100
+# Coins never do.
+POT_TRAP_ELIGIBLE: frozenset[str] = frozenset({
+    "10 Coins", "1 Weight",
+    "10 Shuriken", "10 Rolling Shuriken", "10 Earth Spears", "10 Flares",
+    "10 Caltrops", "1 Chakram", "3 Bombs",
+})
+
+
+def _roll_trap(world) -> Optional[Item]:
+    """With probability trap_percentage%, a trap picked by the per-trap
+    weights; otherwise (or if every weight is 0) None."""
+    opts = world.options
+    weights = [getattr(opts, attr).value for _, _, attr in AP_TRAPS]
+    pct = opts.trap_percentage.value
+    if pct <= 0 or sum(weights) <= 0 or world.random.random() * 100 >= pct:
+        return None
+    name = world.random.choices([n for n, _, _ in AP_TRAPS], weights=weights)[0]
+    return create_item(world, name)
+
+
+def build_topup_filler(world) -> Item:
+    """One item of the pre_fill location top-up: a trap with probability
+    trap_percentage%, else build_pre_filler. The only other trap source is the
+    eligible pot rewards in build_pot_filler_pool -- glossary filler, the
+    internal FakeItem / FakeScan / NPCMoney filler and _fix_empty_locations
+    never become traps."""
+    return _roll_trap(world) or build_pre_filler(world)
 
 
 # ============================================================
@@ -1031,6 +1093,8 @@ def build_item_name_groups() -> Dict[str, Set[str]]:
         "Seals": set(_SIGIL_NAMES),
         "Seal": set(_SIGIL_NAMES),
         "Glossary": {d.name for d in ITEM_DEFS if int(d.game_id) in GLOSSARY_ITEM_IDS},
+        "Traps": set(AP_TRAP_NAMES),
+        "Trap": set(AP_TRAP_NAMES),
 
         # Singular aliases, deliberately shadowing the same-named ITEMS.
         #

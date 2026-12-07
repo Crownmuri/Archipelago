@@ -24,7 +24,7 @@ from .options import (LM2Options, StartingArea, StartingWeapon, ShopPlacement,
 from .ids import ItemID, LocationID, BASE_ITEM_ID, BASE_LOCATION_ID, ITEM_MAP, GUARDIAN_ANKHS_ITEMS, LOGIC_FLAG_LOCATION_IDS, POT_FLAG_MAP, GLOSSARY_FLAG_MAP, GLOSSARY_ITEM_IDS, DLC_LOCATION_IDS, GUARDIAN_DEFEAT_LOCATION_IDS, GUARDIAN_SOUL_NAMES, COSTUME_LOCATION_IDS, DLC_AREA_IDS, POT_POOL_BY_LOC, GLOSSARY_POOLS_BY_ID, potsanity_pools_enabled, glossanity_pools_enabled, glossary_is_shuffled, MISSABLE_LOCATION_IDS
 from .items import (
     create_item, build_item_pool, apply_starting_inventory,
-    ITEM_DEFS, AP_FILLER, FILLER_DISTRIBUTION,
+    ITEM_DEFS, AP_FILLER, AP_TRAPS, FILLER_DISTRIBUTION,
     build_pot_filler_pool, build_item_name_groups, _PROGUSEFUL_NAMES
 )
 from .locations import (
@@ -178,6 +178,8 @@ class LaMulana2World(World):
     # Register Coin/Weight filler items so the AP server can display their names
     for _filler_name, _filler_id in AP_FILLER:
         item_name_to_id[_filler_name] = BASE_ITEM_ID + _filler_id.value
+    for _trap_name, _trap_id, _ in AP_TRAPS:
+        item_name_to_id[_trap_name] = BASE_ITEM_ID + _trap_id.value
 
     location_name_to_id: Dict[str, int] = {
         AP_LOCATION_DEFS.get(loc_id, loc_def.name): loc_def.ap_id
@@ -608,9 +610,10 @@ class LaMulana2World(World):
         missing = len(all_locations) - len(own_placed) - len(items)
 
         if missing > 0:
-            from .items import build_pre_filler
+            # trap_percentage applies to this top-up only (see build_topup_filler).
+            from .items import build_topup_filler
             for _ in range(missing):
-                mw.itempool.append(build_pre_filler(self))
+                mw.itempool.append(build_topup_filler(self))
 
     def _mark_unreachable_excluded(self, tag: str) -> int:
         """Mark every unreachable, still-empty location as EXCLUDED.
@@ -1223,6 +1226,7 @@ class LaMulana2World(World):
 
             # AP settings
             "death_link": int(self.options.death_link),
+            "knockback_link": int(self.options.knockback_link),
 
             # Universal Tracker: full option dump so UT can re-run generation
             # without the player's YAML (ut_can_gen_without_yaml = True).
@@ -1256,7 +1260,7 @@ class LaMulana2World(World):
                 "item_chest_color", "filler_chest_color", "ap_chest_color",
                 "unchecked_pot_indicators", "unchecked_glossary_indicators",
                 "infinite_starting_ammo",
-                "write_seed_file", "death_link",
+                "write_seed_file", "death_link", "knockback_link",
             ),
         }
 

@@ -319,6 +319,56 @@ class Oannesanity(Toggle):
     display_name = "Oannesanity"
 
 
+# --- Traps ---------------------------------------------------------------------
+
+class TrapPercentage(Range):
+    """The percentage of eligible junk filler that is replaced with traps:
+    - additional coins/weights from removing Research / Skulls etc.
+    - low-value and ammo pots from Potsanity
+    Consider higher percentage for seeds without potsanity (e.g. ~50%)."""
+    display_name = "Trap Percentage"
+    range_start = 0
+    range_end = 100
+    default = 20
+
+
+class DamageTrapWeight(Range):
+    """Relative weight of Divine Retribution (damage trap) among traps.
+    The Divine Retribution trap is non-lethal, keeping the player at 1HP."""
+    display_name = "Damage Trap Weight"
+    range_start = 0
+    range_end = 100
+    default = 10
+
+
+class DashTrapWeight(Range):
+    """Relative weight of Gale Fumbula (dash trap) among traps.
+    Forces the next horizontal movement to dash at max speed."""
+    display_name = "Dash Trap Weight"
+    range_start = 0
+    range_end = 100
+    default = 30
+
+
+class IceTrapWeight(Range):
+    """Relative weight of Stinky Shoes (ice trap) among traps.
+    Forces the next horizontal movement to slip as if you're on ice."""
+    display_name = "Ice Trap Weight"
+    range_start = 0
+    range_end = 100
+    default = 30
+
+
+class KnockbackTrapWeight(Range):
+    """Relative weight of Knockback Trap among traps.
+    Causes a non-damaging heavy knockback."""
+    display_name = "Knockback Trap Weight"
+    range_start = 0
+    range_end = 100
+    default = 30
+
+# --- Logic & Difficulty ---
+
 class GuardianSpecificAnkhJewels(DefaultOnToggle):
     """Makes Ankhs only usable at their designated bosses."""
     display_name = "Guardian Specific Ankh Jewels"
@@ -587,6 +637,12 @@ class WriteSeedFile(Toggle):
     Seed files need to be placed in La-Mulana 2/LaMulana2Randomizer/Seed"""
     display_name = "Write Seed File."
 
+class KnockbackLink(Toggle):
+    """When you take a knockback (enemy hit, spikes, traps, a Gale Fibula wall
+    bonk), other KnockbackLink players are knocked back too, and vice versa.
+    Received knockback is currently clamped at max x 120 y 20."""
+    display_name = "Knockback Link"
+
 @dataclass
 class LM2Options(PerGameCommonOptions):
 
@@ -637,6 +693,13 @@ class LM2Options(PerGameCommonOptions):
     local_glossanity_percentage: LocalGlossanityPercentage
     oannesanity: Oannesanity
 
+    # Traps
+    trap_percentage: TrapPercentage
+    damage_trap_weight: DamageTrapWeight
+    dash_trap_weight: DashTrapWeight
+    ice_trap_weight: IceTrapWeight
+    knockback_trap_weight: KnockbackTrapWeight
+
     # Logic & Difficulty
     random_dissonance: RandomDissonance
     required_guardians: GuardianKills
@@ -686,6 +749,7 @@ class LM2Options(PerGameCommonOptions):
     # Other
     write_seed_file: WriteSeedFile
     death_link: DeathLink
+    knockback_link: KnockbackLink
 
 
 # Section banners in the generated template YAML (and option pages on the
@@ -718,6 +782,10 @@ option_groups: List[OptionGroup] = [
         LocalGlossanityPercentage,
         Oannesanity,
     ]),
+    OptionGroup("Traps", [
+        TrapPercentage, DamageTrapWeight, DashTrapWeight, IceTrapWeight,
+        KnockbackTrapWeight,
+    ]),
     OptionGroup("Logic & Difficulty", [
         RandomDissonance, GuardianKills, ShuffleGuardianSouls, GuardianSpecificAnkhJewels,
         LogicDifficulty, GameDifficulty, EchidnaDifficulty, 
@@ -739,6 +807,6 @@ option_groups: List[OptionGroup] = [
         UncheckedPotIndicators, UncheckedGlossaryIndicators,
     ]),
     OptionGroup("Other", [
-        WriteSeedFile, DeathLink,
+        WriteSeedFile, DeathLink, KnockbackLink,
     ]),
 ]
