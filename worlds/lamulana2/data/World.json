@@ -634,6 +634,12 @@
                 "Logic": "True"
             },
             {
+                "Name": "[ROY C-4] Large Breakable Wall Coin Pot",
+                "ID": "field00C3",
+                "LocationType": "Pot",
+                "Logic": "Has(Leather Whip) or Has(Rapier) or Has(Katana) or Has(Axe) or Has(Claydoll Suit) or CanUse(Shuriken) or CanUse(Rolling Shuriken) or CanUse(Earth Spear) or CanUse(Flare Gun) or CanUse(Caltrops) or CanUse(Chakram) or CanUse(Bomb) or CanUse(Pistol)"
+            },
+            {
                 "Name": "[ROY] Enemy Glossary (Bat)",
                 "ID": "enemyC0",
                 "LocationType": "Glossary",
@@ -672,6 +678,12 @@
             {
                 "Name": "[ROY B-3] NPC Glossary (Sigyn)",
                 "ID": "talk01",
+                "LocationType": "Glossary",
+                "Logic": "True"
+            },
+            {
+                "Name": "[ROY C-4] Glossary in Opened Wall",
+                "ID": "Guardian00",
                 "LocationType": "Glossary",
                 "Logic": "True"
             },
@@ -824,12 +836,6 @@
                 "Logic": "True"
             },
             {
-                "Name": "[ROY C-4] Large Breakable Wall Coin Pot",
-                "ID": "field00C3",
-                "LocationType": "Pot",
-                "Logic": "Has(Leather Whip) or Has(Rapier) or Has(Katana) or Has(Axe) or Has(Claydoll Suit) or CanUse(Shuriken) or CanUse(Rolling Shuriken) or CanUse(Earth Spear) or CanUse(Flare Gun) or CanUse(Caltrops) or CanUse(Chakram) or CanUse(Bomb) or CanUse(Pistol)"
-            },
-            {
                 "Name": "[ROY C-5] Korobock Weight Pot",
                 "ID": "field00C4",
                 "LocationType": "Pot",
@@ -864,12 +870,6 @@
                 "ID": "field00RG2",
                 "LocationType": "Glossary",
                 "Logic": "HorizontalAttack"
-            },
-            {
-                "Name": "[ROY C-4] Glossary in Opened Wall",
-                "ID": "Guardian00",
-                "LocationType": "Glossary",
-                "Logic": "True"
             },
             {
                 "Name": "[ROY E-6] NPC Glossary (Ve)",
@@ -2623,7 +2623,7 @@
             {
                 "Name": "[IT F-3] Kimono Cowgirl Costume Chest",
                 "LocationType": "Chest",
-                "Logic": "HorizontalAttack or Has(Feather) or CanReach(EPG) or (CanReach(ITEntrance) and Has(Grapple Claw))"
+                "Logic": "HorizontalAttack or Has(Feather) or CanReach(EPG) or CanReach(EPDMain) or (CanReach(ITEntrance) and Has(Grapple Claw))"
             },
             {
                 "Name": "Fairy Guild Pass Chest",
