@@ -36,7 +36,9 @@ LM2AP_MAGIC = b"LM2A"
 # v6: appended shuffle_guardian_souls bool, then the
 #     unchecked_pot_indicators / unchecked_glossary_indicators /
 #     infinite_starting_ammo bools (client-side defaults).
-LM2AP_VERSION = 6
+# v7: appended decoupled_entrances bool (Insanity ER: the seed.lm2r
+#     entrance list is one-way and must not be mirrored).
+LM2AP_VERSION = 7
 
 # Pot LocationIDs are written here, not in the legacy items section,
 # so seed.lm2r stays compatible with the original LM2 randomizer mod.
@@ -346,6 +348,8 @@ def write_ap_seed_file(
         unchecked_pot_indicators       bool
         unchecked_glossary_indicators  bool
         infinite_starting_ammo         bool
+        --- v7+ ---
+        decoupled_entrances            bool
     """
 
     pot_placements = [
@@ -492,3 +496,8 @@ def write_ap_seed_file(
         _write_bool(f, settings.unchecked_pot_indicators)
         _write_bool(f, settings.unchecked_glossary_indicators)
         _write_bool(f, settings.infinite_starting_ammo)
+
+        # --- Decoupled entrances (v7+) -----------------------------------
+        # Insanity: the seed.lm2r entrance list is one-way (a lands at b) and
+        # must not be mirrored. Soul gate pairs stay coupled.
+        _write_bool(f, settings.full_random_entrances.decoupled)

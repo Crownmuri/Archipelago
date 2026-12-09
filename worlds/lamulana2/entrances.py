@@ -64,13 +64,24 @@ INCLUDE_DESPITE_FALSE = {
     ExitID.f03GateYC,   # Immortal Battlefield Left Gate (A-6)
     # Horizontal/Altar exits that are logic=False in vanilla but in C# pool
     ExitID.fP01Left,    # Altar Left Door (A-1)
-    ExitID.fP02Left,    # Cliff (A-1) — user changed to True in World.json;
-                        # kept here as safety net for older World.json versions
+    ExitID.fP02Left,    # Cliff (A-1) 
     # DLC one-way drops: logic=False in vanilla but shuffled when include_dlc_entrances on
     ExitID.fEx2_Rout,   # Bailey Right -> Bailey Bottom (forced fall slide)
     ExitID.fEx2_Rout2,  # Bailey Right -> Bailey Bottom (forced fall slide)
     ExitID.fEx2_Lout,   # Bailey Level 3 -> Bailey Bottom (forced fall slide)
 }
+
+# Arrival-only exits (decoupled): these exits cannot be re-entered (drops / no ladder back)
+ARRIVAL_ONLY_EXITS: frozenset = frozenset({
+    ExitID.fL05Up,      # Inferno Cavern (B-1)
+    ExitID.f02Down,     # Annwfn Bottom One-way Ladder (E-5)
+    ExitID.f03Down2,    # Immortal Battlefield Moon Altar Hallway (G-7)
+    ExitID.f03In,       # Bifrost fall landing (source gate: f02Bifrost)
+    ExitID.f09In,       # Neck drop landing (source gate: f08Neck)
+    ExitID.fEx2_Rout,   # Bailey landing from ToO escape (source: fEx1_Rout)
+    ExitID.fEx2_Rout2,  # Bailey landing from ToO escape (source: fEx1_Rout2)
+    ExitID.fEx2_Lout,   # Bailey landing from ToO escape (source: fEx1_Lout)
+})
 
 # DLC exits (Spring in the Sky / Tower of Oannes / Bailey). Excluded from the
 # ER pool unless options.include_dlc_entrances is set.
@@ -2304,28 +2315,262 @@ def _disconnect_exit(exit_: LM2Entrance) -> None:
         exit_.connected_region = None
 
 
-def _apply_pairings(pairings: List[Tuple[LM2Entrance, LM2Entrance]]) -> None:
-    """Connect each paired exit to its partner's parent region (coupled)."""
+def _apply_pairings(pairings: List[Tuple[LM2Entrance, LM2Entrance]],
+                    decoupled: bool = False) -> None:
+    """Connect each paired exit to its partner's parent region.
+
+    Coupled: (a, b) wires a -> b's room AND b -> a's room.
+    Decoupled: (a, b) wires only a -> b's room; b's own outgoing link is
+    whichever assignment has b as its source.
+    """
     for e1, e2 in pairings:
         e1.connect(e2.parent_region)
-        e2.connect(e1.parent_region)
+        if not decoupled:
+            e2.connect(e1.parent_region)
 
-def _build_pairing_records(world, pairings):
+def _build_pairing_records(world, pairings, decoupled: bool = False):
     """Store pairing data on the world for seed writing and spoiler log."""
-    # Name pairings: BOTH directions (for spoiler log lookup — "where does X go?")
+    # Name pairings: every direction that exists (spoiler lookup "where does X go?")
     world._er_name_pairings = []
     for e1, e2 in pairings:
         world._er_name_pairings.append((e1.name, e2.name))
-        world._er_name_pairings.append((e2.name, e1.name))
+        if not decoupled:
+            world._er_name_pairings.append((e2.name, e1.name))
 
-    # Exit ID pairings: ONE direction per pair (for seed file writing).
-    # The game reads each pair once and creates the bidirectional connection.
+    # Exit ID pairings. Coupled: ONE entry per pair, the client mirrors it.
+    # Decoupled: one entry per shuffled exit, read one-way (slot_data
+    # "decoupled_entrances" tells the client which).
     world._er_pairs = []
     for e1, e2 in pairings:
         world._er_pairs.append(EntrancePair(
             from_exit=e1.game_exit_id,
             to_exit=e2.game_exit_id,
         ))
+
+
+# ── Decoupled (Insanity) assignment ───────────────────────────────────
+
+def _build_base_digraph(world, shuffled_exit_ids: Set) -> Dict:
+    """Directed area graph of the NON-shuffled physical connections.
+
+    Directed counterpart of _build_base_uf: same exclusions (shuffled exits,
+    item-gated / one-way types), but edges keep their direction because a
+    decoupled layout can only be judged by forward reachability.
+    """
+    graph: Dict = defaultdict(set)
+    for region in world.multiworld.get_regions(world.player):
+        src_area = getattr(region, 'game_area_id', None)
+        if src_area is None:
+            continue
+        graph[src_area]  # register
+        for exit_ in region.exits:
+            eid = getattr(exit_, 'game_exit_id', None)
+            if eid is not None and eid in shuffled_exit_ids:
+                continue
+            if exit_.connected_region is None:
+                continue
+            if getattr(exit_, 'exit_type', None) in _BASE_UF_EXCLUDED_TYPES:
+                continue
+            dst_area = getattr(exit_.connected_region, 'game_area_id', None)
+            if dst_area is not None and dst_area != src_area:
+                graph[src_area].add(dst_area)
+    return graph
+
+
+def _generate_decoupled_assignments(
+    candidates: List[LM2Entrance],
+    rng: random.Random,
+    world,
+    starting_exit_ids: Optional[Set] = None,
+    base_graph: Optional[Dict] = None,
+) -> List[Tuple[LM2Entrance, LM2Entrance]]:
+    """Insanity ER: a one-way assignment src -> dst over the mixed pool.
+
+    Every candidate is used exactly once as a source and exactly once as a
+    destination (a permutation), so every arrival anchor is still reached by
+    exactly one door -- nothing becomes unreachable just for lack of an
+    arrival.  Taking src lands the player in dst's parent region, same as a
+    coupled pairing does for each of its two directions.
+
+    Construction mirrors _generate_pairings_reachable_first, but with
+    DIRECTED reachability: a source must sit in an area already reachable
+    from the start, and its destination prefers an area not yet reached.
+
+    Coupled-only constraints that still matter one-way:
+      - no self-assignment, no banned self-loop pairs (either direction);
+      - Cliff (fP02Left) neither leads to nor is reached from the start or
+        fL08Right (mirrors the coupled Cliff guard, applied both ways);
+      - starting-area exits avoid dead-end / DLC-trap / virtual-dead-end
+        destinations;
+      - inaccessible exits (out-direction unusable) waste whatever arrival
+        they are given, so they get destinations whose room has other ways
+        in (not dead ends, not other inaccessibles, not the start).
+    Validation (omniscient sweep + starting cluster) is unchanged and is
+    what actually accepts or rejects the layout.
+    """
+    starting_area = getattr(world, 'starting_area', None)
+    _start_ids: Set = starting_exit_ids or set()
+
+    # Arrival-only exits are destinations but never sources, so there are
+    # more destinations than sources; the surplus is left unassigned at the
+    # end (the main loop prefers unreached destinations, so the leftovers are
+    # rooms already reachable another way).
+    srcs: List[LM2Entrance] = [e for e in candidates
+                               if e.game_exit_id not in ARRIVAL_ONLY_EXITS]
+    dsts: List[LM2Entrance] = list(candidates)
+    rng.shuffle(srcs)
+    rng.shuffle(dsts)
+    assignments: List[Tuple[LM2Entrance, LM2Entrance]] = []
+
+    graph: Dict = defaultdict(set)
+    if base_graph:
+        for a, nbrs in base_graph.items():
+            graph[a] |= nbrs
+
+    def _reachable() -> Set:
+        if starting_area is None:
+            return set()
+        seen = {starting_area}
+        stack = [starting_area]
+        while stack:
+            a = stack.pop()
+            for b in graph.get(a, ()):
+                if b not in seen:
+                    seen.add(b)
+                    stack.append(b)
+        return seen
+
+    reachable = _reachable()
+
+    def _illegal(s: LM2Entrance, d: LM2Entrance) -> bool:
+        return d is s or _would_self_loop(s.game_exit_id, d.game_exit_id)
+
+    def _commit(s: LM2Entrance, d: LM2Entrance) -> None:
+        nonlocal reachable
+        srcs.remove(s)
+        dsts.remove(d)
+        assignments.append((s, d))
+        a1, a2 = _exit_area(s), _exit_area(d)
+        if a1 is not None and a2 is not None and a1 != a2:
+            graph[a1].add(a2)
+            reachable = _reachable()
+
+    def _pick(pool: List[LM2Entrance], tiers) -> Optional[LM2Entrance]:
+        """First non-empty preference tier wins; tiers are predicates."""
+        for ok in tiers:
+            cands = [e for e in pool if ok(e)]
+            if cands:
+                return rng.choice(cands)
+        return None
+
+    def _find(eid: ExitID) -> Optional[LM2Entrance]:
+        return next((e for e in candidates if e.game_exit_id == eid), None)
+
+    # ── Cliff, both directions ────────────────────────────────────────
+    cliff = _find(ExitID.fP02Left)
+    if cliff is not None:
+        def _cliff_bad(e):
+            return (e.game_exit_id in INACCESSIBLE_EXITS
+                    or e.game_exit_id == ExitID.fL08Right
+                    or e.game_exit_id in _start_ids
+                    or _same_dungeon(cliff, e))
+        if cliff in srcs:
+            d = _pick(dsts, [lambda e: not _illegal(cliff, e) and not _cliff_bad(e),
+                             lambda e: not _illegal(cliff, e)])
+            if d is not None:
+                _commit(cliff, d)
+        if cliff in dsts:
+            s = _pick(srcs, [lambda e: not _illegal(e, cliff) and not _cliff_bad(e),
+                             lambda e: not _illegal(e, cliff)
+                             and e.game_exit_id not in INACCESSIBLE_EXITS,
+                             lambda e: not _illegal(e, cliff)])
+            if s is not None:
+                _commit(s, cliff)
+
+    # ── Starting-area exits: open destinations only ───────────────────
+    start_srcs = [e for e in srcs if e.game_exit_id in _start_ids]
+    rng.shuffle(start_srcs)
+    for se in start_srcs:
+        if se not in srcs:
+            continue
+        d = _pick(dsts, [
+            lambda e, _se=se: (not _illegal(_se, e)
+                               and e.game_exit_id not in DEAD_END_EXITS
+                               and e.game_exit_id not in INACCESSIBLE_EXITS
+                               and e.game_exit_id != ExitID.fP02Left
+                               and not _is_virtual_dead_end_start_pair(_se.game_exit_id, e.game_exit_id)
+                               and not _lands_in_dlc_trap(world, e)
+                               and e.game_exit_id not in _start_ids
+                               and not _same_dungeon(_se, e)),
+            lambda e, _se=se: (not _illegal(_se, e)
+                               and e.game_exit_id not in DEAD_END_EXITS
+                               and e.game_exit_id not in _start_ids),
+            lambda e, _se=se: not _illegal(_se, e),
+        ])
+        if d is not None:
+            _commit(se, d)
+
+    # ── Inaccessible sources: give them arrivals that cost nothing ────
+    inacc = [e for e in srcs if e.game_exit_id in INACCESSIBLE_EXITS]
+    rng.shuffle(inacc)
+    for ie in inacc:
+        if ie not in srcs:
+            continue
+        d = _pick(dsts, [
+            lambda e, _ie=ie: (not _illegal(_ie, e)
+                               and e.game_exit_id not in INACCESSIBLE_EXITS
+                               and e.game_exit_id not in DEAD_END_EXITS
+                               and e.game_exit_id not in _start_ids
+                               and not _same_dungeon(_ie, e)),
+            lambda e, _ie=ie: (not _illegal(_ie, e)
+                               and e.game_exit_id not in DEAD_END_EXITS),
+            lambda e, _ie=ie: not _illegal(_ie, e),
+        ])
+        if d is not None:
+            _commit(ie, d)
+
+    # ── Reachability-driven main loop ─────────────────────────────────
+    forced = 0
+    while srcs:
+        in_reach = [e for e in srcs if _exit_area(e) in reachable]
+        if in_reach:
+            s = rng.choice(in_reach)
+        else:
+            s = rng.choice(srcs)
+            forced += 1
+        d = _pick(dsts, [
+            lambda e: (not _illegal(s, e)
+                       and _exit_area(e) not in reachable
+                       and not _same_dungeon(s, e)),
+            lambda e: not _illegal(s, e) and not _same_dungeon(s, e),
+            lambda e: not _illegal(s, e),
+        ])
+        if d is None:
+            # Only s itself (or a banned partner) is left. Swap targets with
+            # an earlier assignment so the permutation still closes.
+            last = dsts[0]
+            for i in rng.sample(range(len(assignments)), len(assignments)):
+                s2, d2 = assignments[i]
+                if not _illegal(s, d2) and not _illegal(s2, last):
+                    assignments[i] = (s2, last)
+                    srcs.remove(s)
+                    dsts.remove(last)
+                    assignments.append((s, d2))
+                    a1, a2 = _exit_area(s2), _exit_area(last)
+                    if a1 is not None and a2 is not None and a1 != a2:
+                        graph[a1].add(a2)
+                    break
+            else:
+                _log(f"[ER-D] could not place {s.name}; leaving it vanilla")
+                srcs.remove(s)
+                dsts.remove(last)
+            continue
+        _commit(s, d)
+
+    if forced:
+        _log(f"[ER-D] {forced} source(s) forced from unreachable areas "
+             f"(validator may retry)")
+    return assignments
 
 
 # ── Main entry point (called from __init__.connect_entrances) ─────────
@@ -2372,7 +2617,10 @@ def custom_structural_er(world) -> None:
     _MINIMAL_EARLY_ACCEPT = 15
 
     opts = world.options
-    full_random = bool(opts.full_random_entrances)
+    full_random = opts.full_random_entrances.mixed
+    # Insanity: mixed pool AND one-way assignments (see
+    # _generate_decoupled_assignments). Implies full_random.
+    decoupled = opts.full_random_entrances.decoupled
 
     # Set dungeon-level same-area rejection based on player option.
     # When enabled, exits from the same dungeon (e.g. all RoY sub-regions)
@@ -2395,7 +2643,8 @@ def custom_structural_er(world) -> None:
     # Full-random mode: global even count required (one big pool).
     # Separate-pool mode: parity is handled per pool inside each
     # pairing function; unpaired exits are restored to vanilla below.
-    if full_random and len(candidates) % 2 != 0:
+    # Decoupled assignments need no even count.
+    if full_random and not decoupled and len(candidates) % 2 != 0:
         inacc = [e for e in candidates if e.game_exit_id in INACCESSIBLE_EXITS]
         dropped = inacc[-1] if inacc else candidates[-1]
         candidates.remove(dropped)
@@ -2447,8 +2696,10 @@ def custom_structural_er(world) -> None:
         """Reconnect any candidate not in a pairing to its vanilla target."""
         paired_ids = set()
         for e1, e2 in pairings:
+            # Decoupled: only the SOURCE got an outgoing link from this pair.
             paired_ids.add(id(e1))
-            paired_ids.add(id(e2))
+            if not decoupled:
+                paired_ids.add(id(e2))
         restored = 0
         for e in candidates:
             if id(e) not in paired_ids:
@@ -2472,6 +2723,7 @@ def custom_structural_er(world) -> None:
     shuffled_ids = {e.game_exit_id for e in candidates
                     if getattr(e, 'game_exit_id', None) is not None}
     base_uf = _build_base_uf(world, shuffled_ids)
+    base_graph = _build_base_digraph(world, shuffled_ids) if decoupled else None
 
     # Build base CollectionStates ONCE — items and precollected don't
     # change between ER attempts, only entrance pairings do.  Validators
@@ -2500,19 +2752,24 @@ def custom_structural_er(world) -> None:
         # be reachable from start); separate-pool mode dispatches per
         # exit type.  _generate_pairings_reachable_first falls back to
         # the legacy _generate_pairings when starting_area is None.
-        if full_random:
+        if decoupled:
+            pairings = _generate_decoupled_assignments(
+                candidates, rng, world, starting_exit_ids,
+                base_graph=base_graph)
+        elif full_random:
             pairings = _generate_pairings_reachable_first(
                 candidates, rng, world, starting_exit_ids,
                 base_uf=base_uf)
         else:
             pairings = _generate_separate_pairings(candidates, rng, world)
 
-        _apply_pairings(pairings)
+        _apply_pairings(pairings, decoupled)
 
         # In separate-pool mode, some exits may be unpaired (odd counts
         # or unmatched bipartite pools).  Restore those to vanilla so
-        # they don't leave holes in the region graph.
-        if not full_random:
+        # they don't leave holes in the region graph.  Decoupled leaves the
+        # arrival-only exits (and any unclosable tail) without a source link.
+        if not full_random or decoupled:
             _restore_unpaired(pairings)
 
         last_pairings = pairings
@@ -2640,8 +2897,8 @@ def custom_structural_er(world) -> None:
         # this config is unshuffleable within the attempt budget.
         if best_tolerable is not None:
             _disconnect_all()
-            _apply_pairings(best_tolerable[1])
-            if not full_random:
+            _apply_pairings(best_tolerable[1], decoupled)
+            if not full_random or decoupled:
                 _restore_unpaired(best_tolerable[1])
             last_pairings = best_tolerable[1]
             last_unreachable = best_tolerable[2]
@@ -2656,7 +2913,7 @@ def custom_structural_er(world) -> None:
             )
 
     # ── Build pairing records for seed file & spoiler log ────────────
-    _build_pairing_records(world, last_pairings)
+    _build_pairing_records(world, last_pairings, decoupled)
 
     # Store the set of locations that were already unreachable after structural ER.
     # Soul gate validation will use this to avoid rejecting configurations that
@@ -2665,8 +2922,9 @@ def custom_structural_er(world) -> None:
 
     # ── Print pairings ───────────────────────────────────────────────
     _log(f"\n[ER] === ENTRANCE PAIRINGS ===")
+    arrow = "->" if decoupled else "<->"
     for src, tgt in sorted(world._er_name_pairings):
-        _log(f"[ER]   {src}  <->  {tgt}")
+        _log(f"[ER]   {src}  {arrow}  {tgt}")
     _log(f"[ER] === END PAIRINGS ({len(world._er_name_pairings)} pairs) ===\n")
 
 

@@ -685,6 +685,12 @@ class PlayerStateAdapter:
         # The escape sequence disables the Holy Grail (rules.can_escape).
         if self.escape_check:
             return False
+        # Insanity (decoupled ER): the client's Warp to Start is in logic by
+        # design. Warp to Start mirrors the grail's own disable windows (getHolyLive), so the
+        # escape_check branch above still applies.
+        fre = getattr(self.options, "full_random_entrances", None)
+        if fre is not None and getattr(fre, "decoupled", False):
+            return True
         if self.starting_area is None:
             import warnings
             warnings.warn("[LM2] _can_warp called with starting_area=None; FDC check skipped")

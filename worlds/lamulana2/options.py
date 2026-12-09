@@ -473,9 +473,33 @@ class UniqueTransitions(Toggle):
     (e.g. Annwfn -> Immortal Battlefield / Takamagahara Shrine -> Heaven's Labyrinth)"""
     display_name = "Unique Transitions"
 
-class FullRandomEntrances(Toggle):
-    """Mix the enabled randomized entrances across area types."""
+class FullRandomEntrances(Choice):
+    """How the enabled randomized entrances are shuffled.
+    Standard: each entrance type shuffles only with its own kind.
+    Crossed: all enabled entrance types are mixed into one pool. 
+    Insanity: mixed into one pool AND decoupled. Going back through the door you
+    just came out of does NOT return you where you came from. 
+    Note: [Warp to Start] is considered in logic for Insanity."""
     display_name = "Full Random Entrances"
+    option_standard = 0
+    option_crossed = 1
+    option_insanity = 2
+    default = 0
+    # Old yamls used a plain toggle.
+    alias_false = 0
+    alias_off = 0
+    alias_no = 0
+    alias_true = 1
+    alias_on = 1
+    alias_yes = 1
+
+    @property
+    def mixed(self) -> bool:
+        return self.value != self.option_standard
+
+    @property
+    def decoupled(self) -> bool:
+        return self.value == self.option_insanity
 
 class IncludeDLCEntrances(Toggle):
     """Requires Oannesanity toggled on. Include DLC entrances in the entrance pool.

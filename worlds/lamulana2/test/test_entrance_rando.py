@@ -42,6 +42,61 @@ class TestFullRandomWithLoopPrevention(LM2TestBase):
     }
 
 
+class TestInsanityEntrances(LM2TestBase):
+    """Decoupled ER: one-way assignments over the mixed pool."""
+    options = {
+        "horizontal_entrances": True,
+        "vertical_entrances": True,
+        "gate_entrances": True,
+        "unique_transitions": True,
+        "full_random_entrances": "insanity",
+    }
+
+    def test_assignment_is_one_way_permutation(self):
+        from ..entrances import ARRIVAL_ONLY_EXITS
+        pairs = self.world._er_pairs
+        srcs = [p.from_exit for p in pairs]
+        dsts = [p.to_exit for p in pairs]
+        self.assertEqual(len(srcs), len(set(srcs)), "an exit has two destinations")
+        self.assertEqual(len(dsts), len(set(dsts)), "an arrival is used twice")
+        self.assertFalse(set(srcs) & ARRIVAL_ONLY_EXITS,
+                         "arrival-only exit used as a source")
+        self.assertFalse(any(p.from_exit == p.to_exit for p in pairs))
+
+    def test_slot_data_flags_decoupled(self):
+        self.assertEqual(self.world.fill_slot_data()["decoupled_entrances"], 1)
+
+    def test_warp_to_start_in_logic(self):
+        from ..logic.player_state import PlayerStateAdapter
+        adapter = PlayerStateAdapter(self.multiworld.state, self.player,
+                                     self.multiworld, self.world.options)
+        self.assertTrue(adapter._can_warp())
+        adapter.escape_check = True
+        self.assertFalse(adapter._can_warp())
+
+
+class TestInsanityWithSoulGatesAndDLC(LM2TestBase):
+    options = {
+        "horizontal_entrances": True,
+        "vertical_entrances": True,
+        "gate_entrances": True,
+        "unique_transitions": True,
+        "soul_gate_entrances": True,
+        "oannesanity": True,
+        "include_dlc_entrances": True,
+        "random_grail": "shuffled",
+        "full_random_entrances": "insanity",
+    }
+
+
+class TestInsanityWithoutPoolsFallsBack(LM2TestBase):
+    options = {"full_random_entrances": "insanity"}
+
+    def test_falls_back_to_standard(self):
+        self.assertFalse(self.world.options.full_random_entrances.decoupled)
+        self.assertEqual(self.world.fill_slot_data()["decoupled_entrances"], 0)
+
+
 class TestERWithNonDefaultOptions(LM2TestBase):
     """Test ER combined with options that might interact with entrance logic."""
     options = {

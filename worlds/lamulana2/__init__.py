@@ -20,7 +20,7 @@ from BaseClasses import ItemClassification, LocationProgressType
 from worlds.AutoWorld import World, WebWorld
 
 from .options import (LM2Options, StartingArea, StartingWeapon, ShopPlacement,
-                      RandomSoulGateValue, option_groups)
+                      RandomSoulGateValue, FullRandomEntrances, option_groups)
 from .ids import ItemID, LocationID, BASE_ITEM_ID, BASE_LOCATION_ID, ITEM_MAP, GUARDIAN_ANKHS_ITEMS, LOGIC_FLAG_LOCATION_IDS, POT_FLAG_MAP, GLOSSARY_FLAG_MAP, GLOSSARY_ITEM_IDS, DLC_LOCATION_IDS, GUARDIAN_DEFEAT_LOCATION_IDS, GUARDIAN_SOUL_NAMES, COSTUME_LOCATION_IDS, DLC_AREA_IDS, POT_POOL_BY_LOC, GLOSSARY_POOLS_BY_ID, potsanity_pools_enabled, glossanity_pools_enabled, glossary_is_shuffled, MISSABLE_LOCATION_IDS
 from .items import (
     create_item, build_item_pool, apply_starting_inventory,
@@ -267,6 +267,16 @@ class LaMulana2World(World):
                 f"Oannesanity, which is disabled. Disabling DLC entrance shuffling."
             )
             self.options.include_dlc_entrances.value = 0
+
+        # Insanity decouples the structural pools; with none enabled there is
+        # nothing to decouple, and leaving it on would still flip CanWarp
+        # (Warp to Start in logic) for a seed with vanilla entrances.
+        if self.options.full_random_entrances.decoupled and not self._any_structural_er():
+            logging.warning(
+                f"[La-Mulana 2] {self.player_name}: 'Full Random Entrances: insanity' "
+                f"needs at least one entrance pool enabled. Falling back to standard."
+            )
+            self.options.full_random_entrances.value = FullRandomEntrances.option_standard
 
         # Guardian Souls replace the kill count on soul gates. Without
         # random_dissonance the Corridor of Blood still needs the vanilla
@@ -1173,6 +1183,7 @@ class LaMulana2World(World):
             "shop_placements": shop_placements,
             "shop_entries": shop_entries,
             "entrance_pairs": self.randomizer.get_entrance_pairs(),
+            "decoupled_entrances": int(self.options.full_random_entrances.decoupled),
             "soul_gate_pairs": self.randomizer.get_soul_gate_pairs(),
 
             # Seed header settings
@@ -1305,7 +1316,10 @@ class LaMulana2World(World):
         # Entrances (original-rando style)
         # ----------------------------------------------------------------------
         if spoiler_data["entrances"]:
-            spoiler_handle.write('Entrances:\n')
+            if self.options.full_random_entrances.decoupled:
+                spoiler_handle.write('Entrances (decoupled, one-way: "from": "arrives at"):\n')
+            else:
+                spoiler_handle.write('Entrances:\n')
             spoiler_handle.write('-' * 40 + '\n')
 
             # spoiler_data["entrances"] is List[Tuple[int,int]]
@@ -1588,8 +1602,10 @@ class LaMulana2World(World):
         entrances_by_id = {int(e.game_exit_id): e for e in all_entrances}
 
         # ── Structural entrance pairs ─────────────────────────────────
-        # _er_pairs holds ONE tuple per logical pair; both directions are
-        # rewired here (mirrors entrances._apply_pairings at line 1874).
+        # Coupled: _er_pairs holds ONE tuple per logical pair and both
+        # directions are rewired here (mirrors entrances._apply_pairings).
+        # Decoupled (Insanity): each tuple is one-way, only the source moves.
+        decoupled = bool(slot_data.get("decoupled_entrances", 0))
         er_pairs_raw = slot_data.get("entrance_pairs") or []
         applied_er: list = []
         for raw in er_pairs_raw:
@@ -1602,8 +1618,8 @@ class LaMulana2World(World):
             e_to = entrances_by_id.get(to_id)
             if e_from is None or e_to is None:
                 continue
-            # Disconnect both from their current (vanilla) targets first.
-            for e in (e_from, e_to):
+            # Disconnect from current (vanilla) targets first.
+            for e in ((e_from,) if decoupled else (e_from, e_to)):
                 if e.connected_region is not None:
                     try:
                         e.connected_region.entrances.remove(e)
@@ -1611,7 +1627,8 @@ class LaMulana2World(World):
                         pass
                     e.connected_region = None
             e_from.connect(e_to.parent_region)
-            e_to.connect(e_from.parent_region)
+            if not decoupled:
+                e_to.connect(e_from.parent_region)
             applied_er.append(EntrancePair(
                 from_exit=e_from.game_exit_id,
                 to_exit=e_to.game_exit_id,
