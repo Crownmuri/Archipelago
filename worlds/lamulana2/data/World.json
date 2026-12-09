@@ -1426,7 +1426,7 @@
             {
                 "ConnectionType": "Internal",
                 "ConnectingAreaID": "IBTopLeft",
-                "Logic": "CanWarp or ((Has(Feather) or Has(Glove)) and (CanUse(Earth Spear) or CanUse(Chakram) or CanUse(Bomb) or CanUse(Rolling Shuriken) or CanUse(Caltrops)))"
+                "Logic": "CanWarp or (Has(Feather) and (CanUse(Earth Spear) or CanUse(Chakram) or CanUse(Bomb) or CanUse(Rolling Shuriken) or CanUse(Caltrops) or CanUse(Flare Gun))) or (Has(Glove) and (CanUse(Earth Spear) or CanUse(Chakram) or CanUse(Bomb) or CanUse(Rolling Shuriken) or CanUse(Caltrops)))"
             },
             {
                 "ConnectionType": "Internal",
@@ -1457,7 +1457,7 @@
             {
                 "Name": "Research IB Top Left",
                 "LocationType": "FreeStanding",
-                "Logic": "(CanReach(IBTop) and CanWarp) or Has(Feather) or (Has(Glove) and (CanUse(Earth Spear) or CanUse(Chakram) or CanUse(Bomb) or CanUse(Rolling Shuriken) or CanUse(Caltrops)))"
+                "Logic": "(CanReach(IBTop) and CanWarp) or Has(Feather) or (Has(Glove) and (CanUse(Earth Spear) or CanUse(Chakram) or CanUse(Bomb) or CanUse(Rolling Shuriken) or CanUse(Caltrops) or Has(Gale Fibula)))"
             },
             {
                 "Name": "[IB C-1] Top-Left Weapon Vault Item Pot",
@@ -1488,7 +1488,7 @@
             {
                 "ConnectionType": "Internal",
                 "ConnectingAreaID": "IBTop",
-                "Logic": "(Has(Feather) and (CanUse(Earth Spear) or CanUse(Chakram) or CanUse(Bomb) or CanUse(Rolling Shuriken) or CanUse(Caltrops))) or (Has(Glove) and (CanUse(Earth Spear) or CanUse(Chakram) or CanUse(Bomb) or CanUse(Rolling Shuriken) or CanUse(Caltrops)))"
+                "Logic": "(Has(Feather) and (CanUse(Earth Spear) or CanUse(Chakram) or CanUse(Bomb) or CanUse(Rolling Shuriken) or CanUse(Caltrops) or CanUse(Flare Gun))) or (Has(Glove) and (CanUse(Earth Spear) or CanUse(Chakram) or CanUse(Bomb) or CanUse(Rolling Shuriken) or CanUse(Caltrops)))"
             },
             {
                 "ConnectionType": "Internal",
