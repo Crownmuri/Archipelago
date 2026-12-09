@@ -2221,7 +2221,7 @@
             {
                 "Name": "Secret Treasure of Life Item",
                 "LocationType": "FreeStanding",
-                "Logic": "IsDead(Heimdall) and Has(Feather)"
+                "Logic": "IsDead(Heimdall) and Has(Feather) and IsDead(Cetus) and CanReach(AltarRight)"
             },
             {
                 "Name": "[ALTAR] Glossary on Left Platform",
