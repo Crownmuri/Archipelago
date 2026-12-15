@@ -1,0 +1,3085 @@
+{
+    "_comment": "NPC door entrance data. Used only when npc_entrances is on: each door spot is an entrance in AreaID (or in its Pocket); each room is a dead-end region holding the listed locations, which are then removed from their World.json area. Location Logic here replaces the World.json logic (door reach moved onto the door).",
+    "_pockets_comment": "Pockets (npc_entrances only): a door spot behind an obstacle inside its area sits in a pocket region instead. Entries: {From area or pocket ID, Logic, TrickyLogic?} into the pocket. Exits: {To area or pocket ID, Logic, TrickyLogic?} out of it; none = no way out but the door (a '... or CanWarp' exit = safe to be stranded). Locations: World.json locations moved in, with replacement logic (Logic, optional TrickyLogic/HardLogic). Several doors may share one pocket.",
+    "Doors": [
+        {
+            "ID": "VeDoor",
+            "Name": "Ve Door",
+            "Field": "field00",
+            "Position": [
+                303.0,
+                -656.0
+            ],
+            "AreaID": "RoYBottom",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate3"
+            ],
+            "Room": "Ve"
+        },
+        {
+            "ID": "ViliDoor",
+            "Name": "Vili Door",
+            "Field": "field00",
+            "Position": [
+                236.0,
+                -48.0
+            ],
+            "AreaID": "RoYMiddle",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate1"
+            ],
+            "Room": "Vili"
+        },
+        {
+            "ID": "SigynDoor",
+            "Name": "Sigyn Door",
+            "Field": "field00",
+            "Position": [
+                -1008.0,
+                176.0
+            ],
+            "AreaID": "RoY",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate2"
+            ],
+            "Room": "Sigyn"
+        },
+        {
+            "ID": "KorobockDoor",
+            "Name": "Korobock Door",
+            "Field": "field00",
+            "Position": [
+                -436.0,
+                -352.0
+            ],
+            "AreaID": "RoYBottom",
+            "Logic": "True",
+            "Gates": [
+                "ShopGate"
+            ],
+            "Room": "Korobock"
+        },
+        {
+            "ID": "XelpudDoor",
+            "Name": "Xelpud Door",
+            "Field": "field01",
+            "Position": [
+                95.0,
+                -280.0
+            ],
+            "AreaID": "VoD",
+            "Logic": "True",
+            "Gates": [
+                "TalkGateXelpud (1)",
+                "TalkGateXelpud2",
+                "TalkGateXelpud2 (1)",
+                "TalkGateXelpud"
+            ],
+            "Room": "Xelpud"
+        },
+        {
+            "ID": "NeburDoor",
+            "Name": "Nebur Door",
+            "Field": "field01",
+            "Position": [
+                -240.0,
+                -200.0
+            ],
+            "AreaID": "VoD",
+            "Logic": "True",
+            "Pocket": "Nebur",
+            "Gates": [
+                "ShopGateNeburuEvent",
+                "ShopGateNeburu (1)",
+                "ShopGateNeburu"
+            ],
+            "Room": "Nebur"
+        },
+        {
+            "ID": "AlsedanaGiltoriyoDoor",
+            "Name": "Alsedana Door",
+            "Field": "field01",
+            "Position": [
+                -694.0,
+                24.0
+            ],
+            "AreaID": "VoD",
+            "Logic": "True",
+            "Pocket": "AlsedanaGiltoriyo",
+            "Gates": [
+                "TalkGateAlse",
+                "TalkGateGilt"
+            ],
+            "Room": "AlsedanaGiltoriyo"
+        },
+        {
+            "ID": "ModroDoor",
+            "Name": "Modro Door",
+            "Field": "field01",
+            "Position": [
+                249.0,
+                -200.0
+            ],
+            "AreaID": "VoD",
+            "Logic": "True",
+            "Pocket": "Modro",
+            "Gates": [
+                "ShopGate2"
+            ],
+            "Room": "Modro"
+        },
+        {
+            "ID": "SidroDoor",
+            "Name": "Sidro Door",
+            "Field": "field01",
+            "Position": [
+                335.0,
+                -240.0
+            ],
+            "AreaID": "VoD",
+            "Logic": "True",
+            "Pocket": "Sidro",
+            "Gates": [
+                "ShopGate1"
+            ],
+            "Room": "Sidro"
+        },
+        {
+            "ID": "FreyrDoor",
+            "Name": "Frey Door",
+            "Field": "field02",
+            "Position": [
+                -1010.0,
+                248.0
+            ],
+            "AreaID": "AnnwfnMain",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate (2)",
+                "TalkGate (3)"
+            ],
+            "Room": "Freyr"
+        },
+        {
+            "ID": "PymDoor",
+            "Name": "Pym Door",
+            "Field": "field02",
+            "Position": [
+                594.0,
+                512.0
+            ],
+            "AreaID": "AnnwfnMain",
+            "Logic": "True",
+            "Pocket": "Pym",
+            "Gates": [
+                "ShopGate"
+            ],
+            "Room": "Pym"
+        },
+        {
+            "ID": "VoluspaDoor",
+            "Name": "Voluspa Door",
+            "Field": "field02",
+            "Position": [
+                132.0,
+                -240.0
+            ],
+            "AreaID": "AnnwfnMain",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate (1)"
+            ],
+            "Room": "Voluspa"
+        },
+        {
+            "ID": "PeibalusaDoor",
+            "Name": "Peibalusa Door",
+            "Field": "field03",
+            "Position": [
+                -114.0,
+                616.0
+            ],
+            "AreaID": "IBTop",
+            "Logic": "True",
+            "Gates": [
+                "ShopGate"
+            ],
+            "Room": "Peibalusa"
+        },
+        {
+            "ID": "YamaDoor",
+            "Name": "Yama Door",
+            "Field": "field03",
+            "Position": [
+                -179.0,
+                -384.0
+            ],
+            "AreaID": "IBMain",
+            "Logic": "True",
+            "Pocket": "Yama",
+            "Gates": [
+                "TalkGate (4)"
+            ],
+            "Room": "Yama"
+        },
+        {
+            "ID": "SomaDoor",
+            "Name": "Soma Door",
+            "Field": "field03",
+            "Position": [
+                590.0,
+                352.0
+            ],
+            "AreaID": "IBMain",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate (1)"
+            ],
+            "Room": "Soma"
+        },
+        {
+            "ID": "MulbrukDoor",
+            "Name": "Mulbruk Door",
+            "Field": "field03",
+            "Position": [
+                925.0,
+                288.0
+            ],
+            "AreaID": "IBMain",
+            "Logic": "CanReach(AnnwfnMain)",
+            "Pocket": "Mulbruk",
+            "Gates": [
+                "TalkGate Mu",
+                "TalkGate MuTaco2",
+                "TalkGate Mu2",
+                "TalkGate MuTaco"
+            ],
+            "Room": "Mulbruk"
+        },
+        {
+            "ID": "KuberaDoor",
+            "Name": "Kubera Door",
+            "Field": "field03",
+            "Position": [
+                -1170.0,
+                512.0
+            ],
+            "AreaID": "IBTopLeft",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate"
+            ],
+            "Room": "Kubera"
+        },
+        {
+            "ID": "AlvissDoor",
+            "Name": "Alviss Door",
+            "Field": "field03",
+            "Position": [
+                655.0,
+                -648.0
+            ],
+            "AreaID": "IBDinosaur",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate (5)"
+            ],
+            "Room": "Alviss"
+        },
+        {
+            "ID": "HiroRoderickDoor",
+            "Name": "Hiro Roderick Door",
+            "Field": "field03",
+            "Position": [
+                848.0,
+                -424.0
+            ],
+            "AreaID": "IBRight",
+            "Logic": "IsDead(Cetus)",
+            "Pocket": "HiroRoderick",
+            "Gates": [
+                "ShopGate (1)"
+            ],
+            "Room": "HiroRoderick"
+        },
+        {
+            "ID": "Flash6Door",
+            "Name": "Bounce Shot Door",
+            "Field": "field04",
+            "Position": [
+                60.1,
+                -208.0
+            ],
+            "AreaID": "ITBottom",
+            "Logic": "True",
+            "Pocket": "ITFlash",
+            "Gates": [
+                "TalkGate f6",
+                "TalkGate f6t"
+            ],
+            "Room": "Flash6"
+        },
+        {
+            "ID": "Flash8Door",
+            "Name": "Miracle Witch Door",
+            "Field": "field04",
+            "Position": [
+                140.1,
+                -208.0
+            ],
+            "AreaID": "ITBottom",
+            "Logic": "True",
+            "Pocket": "ITFlash",
+            "Gates": [
+                "TalkGate f8t",
+                "TalkGate f8"
+            ],
+            "Room": "Flash8"
+        },
+        {
+            "ID": "Flash2Door",
+            "Name": "Rose & Camellia Door",
+            "Field": "field04",
+            "Position": [
+                -99.9,
+                -208.0
+            ],
+            "AreaID": "ITBottom",
+            "Logic": "True",
+            "Pocket": "ITFlash",
+            "Gates": [
+                "TalkGate f2t",
+                "TalkGate f2"
+            ],
+            "Room": "Flash2"
+        },
+        {
+            "ID": "Flash1Door",
+            "Name": "Death Village Door",
+            "Field": "field04",
+            "Position": [
+                -139.9,
+                -208.0
+            ],
+            "AreaID": "ITBottom",
+            "Logic": "True",
+            "Pocket": "ITFlash",
+            "Gates": [
+                "TalkGate f1t",
+                "TalkGate f1"
+            ],
+            "Room": "Flash1"
+        },
+        {
+            "ID": "BTKDoor",
+            "Name": "BTK Door",
+            "Field": "field04",
+            "Position": [
+                -1352.0,
+                624.0
+            ],
+            "AreaID": "ITLeft",
+            "Logic": "(HorizontalAttack and Has(Feather)) or MeleeAttack or CanUse(Earth Spear) or (CanUse(Flare Gun) and (CanWarp or Has(Feather))) or CanUse(Caltrops) or CanUse(Bomb) or Has(Claydoll Suit)",
+            "TrickyLogic": "(HorizontalAttack and Has(Feather)) or MeleeAttack or CanUse(Shuriken) or CanUse(Rolling Shuriken) or CanUse(Earth Spear) or (CanUse(Flare Gun) and (CanWarp or Has(Feather))) or CanUse(Caltrops) or CanUse(Chakram) or CanUse(Bomb) or CanUse(Pistol) or Has(Claydoll Suit)",
+            "Gates": [
+                "ShopGate (2)",
+                "ShopGate"
+            ],
+            "Room": "BTK"
+        },
+        {
+            "ID": "Flash5Door",
+            "Name": "Mekuri Master Door",
+            "Field": "field04",
+            "Position": [
+                20.1,
+                -208.0
+            ],
+            "AreaID": "ITBottom",
+            "Logic": "True",
+            "Pocket": "ITFlash",
+            "Gates": [
+                "TalkGate f5",
+                "TalkGate f5t"
+            ],
+            "Room": "Flash5"
+        },
+        {
+            "ID": "Flash4Door",
+            "Name": "Space Capstar Door",
+            "Field": "field04",
+            "Position": [
+                -19.9,
+                -208.0
+            ],
+            "AreaID": "ITBottom",
+            "Logic": "True",
+            "Pocket": "ITFlash",
+            "Gates": [
+                "TalkGate f4t",
+                "TalkGate f4"
+            ],
+            "Room": "Flash4"
+        },
+        {
+            "ID": "SinmaraDoor",
+            "Name": "Sinmara Door",
+            "Field": "field04",
+            "Position": [
+                -592.0,
+                176.0
+            ],
+            "AreaID": "ITSinmara",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate"
+            ],
+            "Room": "Sinmara"
+        },
+        {
+            "ID": "InannaDoor",
+            "Name": "Inanna Door",
+            "Field": "field04",
+            "Position": [
+                731.0,
+                16.0
+            ],
+            "AreaID": "ITRight",
+            "Logic": "True",
+            "Pocket": "Inanna",
+            "Gates": [
+                "TalkGate (1)"
+            ],
+            "Room": "Inanna"
+        },
+        {
+            "ID": "ModgudDoor",
+            "Name": "Modgud Door",
+            "Field": "field04",
+            "Position": [
+                496.0,
+                584.0
+            ],
+            "AreaID": "ITRight",
+            "Logic": "Has(Life Sigil)",
+            "Gates": [
+                "TalkGate (2)"
+            ],
+            "Room": "Modgud"
+        },
+        {
+            "ID": "Flash7Door",
+            "Name": "FDC Door",
+            "Field": "field04",
+            "Position": [
+                100.1,
+                -208.0
+            ],
+            "AreaID": "ITBottom",
+            "Logic": "True",
+            "Pocket": "ITFlash",
+            "Gates": [
+                "TalkGate f7t",
+                "TalkGate f7"
+            ],
+            "Room": "Flash7"
+        },
+        {
+            "ID": "Flash3Door",
+            "Name": "Lonely House Door",
+            "Field": "field04",
+            "Position": [
+                -59.9,
+                -208.0
+            ],
+            "AreaID": "ITBottom",
+            "Logic": "True",
+            "Pocket": "ITFlash",
+            "Gates": [
+                "TalkGate f3",
+                "TalkGate f3t"
+            ],
+            "Room": "Flash3"
+        },
+        {
+            "ID": "MinoDoor",
+            "Name": "Mino Door",
+            "Field": "field04",
+            "Position": [
+                -251.0,
+                -128.0
+            ],
+            "AreaID": "ITBottom",
+            "Logic": "True",
+            "Pocket": "Mino",
+            "Gates": [
+                "ShopGate (1)"
+            ],
+            "Room": "Mino"
+        },
+        {
+            "ID": "ShuhokaDoor",
+            "Name": "Shuhoka Door",
+            "Field": "field05",
+            "Position": [
+                -498.0,
+                -504.0
+            ],
+            "AreaID": "DFMain",
+            "Logic": "True",
+            "Pocket": "Shuhoka",
+            "Gates": [
+                "ShopGate"
+            ],
+            "Room": "Shuhoka"
+        },
+        {
+            "ID": "BrokkrDoor",
+            "Name": "Brokkr Door",
+            "Field": "field05",
+            "Position": [
+                -933.0,
+                24.0
+            ],
+            "AreaID": "DFMain",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate (3)"
+            ],
+            "SpotCondition": "(1,1)==1",
+            "Room": "Brokkr"
+        },
+        {
+            "ID": "EitriDoor",
+            "Name": "Eitri Door",
+            "Field": "field05",
+            "Position": [
+                -933.0,
+                24.0
+            ],
+            "AreaID": "DFMain",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate (2)"
+            ],
+            "SpotCondition": "(1,1)==0",
+            "Room": "Eitri"
+        },
+        {
+            "ID": "HermodDoor",
+            "Name": "Hermod Door",
+            "Field": "field05",
+            "Position": [
+                480.0,
+                -280.0
+            ],
+            "AreaID": "DFRight",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate (6)"
+            ],
+            "Room": "Hermod"
+        },
+        {
+            "ID": "TyrDoor",
+            "Name": "Tyr Door",
+            "Field": "field05",
+            "Position": [
+                1004.0,
+                -320.0
+            ],
+            "AreaID": "DFRight",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate (7)"
+            ],
+            "Room": "Tyr"
+        },
+        {
+            "ID": "ThorDoor",
+            "Name": "Thor Door",
+            "Field": "field05",
+            "Position": [
+                -63.0,
+                168.0
+            ],
+            "AreaID": "DFTop",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate (1)"
+            ],
+            "Room": "Thor"
+        },
+        {
+            "ID": "MnemosyneDoor",
+            "Name": "Mnemosyne Door",
+            "Field": "field06",
+            "Position": [
+                -238.0,
+                24.0
+            ],
+            "AreaID": "SotFGLeft",
+            "Logic": "True",
+            "Pocket": "Mnemosyne",
+            "Gates": [
+                "TalkGate"
+            ],
+            "Room": "Mnemosyne"
+        },
+        {
+            "ID": "FairyGeneralDoor",
+            "Name": "Fairy General Door",
+            "Field": "field06",
+            "Position": [
+                159.0,
+                22.0
+            ],
+            "AreaID": "SotFGMain",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate Fairy (1)",
+                "TalkGate Fairy"
+            ],
+            "Room": "FairyGeneral"
+        },
+        {
+            "ID": "ThrymrDoor",
+            "Name": "Thrymr Door",
+            "Field": "field06",
+            "Position": [
+                241.0,
+                -240.0
+            ],
+            "AreaID": "SotFGMain",
+            "Logic": "True",
+            "Pocket": "Thrymr",
+            "Gates": [
+                "TalkGate (4)"
+            ],
+            "Room": "Thrymr"
+        },
+        {
+            "ID": "GerdDoor",
+            "Name": "Gerd Door",
+            "Field": "field06",
+            "Position": [
+                1002.0,
+                64.0
+            ],
+            "AreaID": "SotFGMain",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate (5)"
+            ],
+            "Room": "Gerd"
+        },
+        {
+            "ID": "HydlitDoor",
+            "Name": "Hydlit Door",
+            "Field": "field06",
+            "Position": [
+                -864.0,
+                -160.0
+            ],
+            "AreaID": "SotFGLeft",
+            "Logic": "True",
+            "Pocket": "Hydlit",
+            "Gates": [
+                "ShopGate"
+            ],
+            "Room": "Hydlit"
+        },
+        {
+            "ID": "NekhbetDoor",
+            "Name": "Nekhbet Door",
+            "Field": "field07",
+            "Position": [
+                -1208.0,
+                64.0
+            ],
+            "AreaID": "GotD",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate (1)"
+            ],
+            "SpotCondition": "(11,24)==0",
+            "Room": "Nekhbet"
+        },
+        {
+            "ID": "NekhbetFlippedDoor",
+            "Name": "Nekhbet Flip Door",
+            "Field": "field07",
+            "Position": [
+                -1208.0,
+                64.0
+            ],
+            "AreaID": "GotD",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate (6)"
+            ],
+            "SpotCondition": "(11,24)==1",
+            "Room": "NekhbetFlipped"
+        },
+        {
+            "ID": "ThothDoor",
+            "Name": "Thoth Door",
+            "Field": "field07",
+            "Position": [
+                -720.0,
+                -160.0
+            ],
+            "AreaID": "GotD",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate (3)"
+            ],
+            "Room": "Thoth"
+        },
+        {
+            "ID": "NephthysDoor",
+            "Name": "Nephthys Door",
+            "Field": "field07",
+            "Position": [
+                376.0,
+                -464.0
+            ],
+            "AreaID": "GotD",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate (5)"
+            ],
+            "Room": "Nephthys"
+        },
+        {
+            "ID": "IsisDoor",
+            "Name": "Isis Door",
+            "Field": "field07",
+            "Position": [
+                376.0,
+                -16.0
+            ],
+            "AreaID": "GotD",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate (2)"
+            ],
+            "Room": "Isis"
+        },
+        {
+            "ID": "HorusRaDoor",
+            "Name": "Horus / Ra Door",
+            "Field": "field07",
+            "Position": [
+                792.0,
+                -240.0
+            ],
+            "AreaID": "GotD",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate (4)",
+                "TalkGate Ex"
+            ],
+            "Room": "HorusRa"
+        },
+        {
+            "ID": "AytumDoor",
+            "Name": "Aytum Door",
+            "Field": "field07",
+            "Position": [
+                -784.0,
+                248.0
+            ],
+            "AreaID": "GotD",
+            "Logic": "True",
+            "Gates": [
+                "ShopGate"
+            ],
+            "Room": "Aytum"
+        },
+        {
+            "ID": "AmenDoor",
+            "Name": "Amen Door",
+            "Field": "field07",
+            "Position": [
+                -784.0,
+                432.0
+            ],
+            "AreaID": "GotD",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate"
+            ],
+            "Room": "Amen"
+        },
+        {
+            "ID": "IzanagiDoor",
+            "Name": "Izanagi Door",
+            "Field": "field08",
+            "Position": [
+                -220.0,
+                248.0
+            ],
+            "AreaID": "TSLeft",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate (4)"
+            ],
+            "Room": "Izanagi"
+        },
+        {
+            "ID": "AshGeenDoor",
+            "Name": "Ash Geen Door",
+            "Field": "field08",
+            "Position": [
+                -211.0,
+                -16.0
+            ],
+            "AreaID": "TSMain",
+            "Logic": "True",
+            "Gates": [
+                "ShopGate"
+            ],
+            "Room": "AshGeen"
+        },
+        {
+            "ID": "ShitateruhimeDoor",
+            "Name": "Shitateruhime Door",
+            "Field": "field08",
+            "Position": [
+                130.0,
+                -688.0
+            ],
+            "AreaID": "TSBottom",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate (2)"
+            ],
+            "Room": "Shitateruhime"
+        },
+        {
+            "ID": "KamiMusubiDoor",
+            "Name": "Kami-musubi Door",
+            "Field": "field08",
+            "Position": [
+                34.0,
+                656.0
+            ],
+            "AreaID": "TSEntrance",
+            "Logic": "True",
+            "Pocket": "KamiMusubi",
+            "Gates": [
+                "TalkGate"
+            ],
+            "Room": "KamiMusubi"
+        },
+        {
+            "ID": "AmenotokotachiDoor",
+            "Name": "Amenotokotachi Door",
+            "Field": "field08",
+            "Position": [
+                193.0,
+                -544.0
+            ],
+            "AreaID": "TSBottom",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate (3)"
+            ],
+            "Room": "Amenotokotachi"
+        },
+        {
+            "ID": "ErosDoor",
+            "Name": "Eros Door",
+            "Field": "field09",
+            "Position": [
+                -740.0,
+                -96.0
+            ],
+            "AreaID": "HL",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate (5)"
+            ],
+            "Room": "Eros"
+        },
+        {
+            "ID": "OrpheusDoor",
+            "Name": "Orpheus Door",
+            "Field": "field09",
+            "Position": [
+                -672.0,
+                288.0
+            ],
+            "AreaID": "HL",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate (1)"
+            ],
+            "Room": "Orpheus"
+        },
+        {
+            "ID": "BaphometDoor",
+            "Name": "Baphomet Door",
+            "Field": "field09",
+            "Position": [
+                -565.0,
+                352.0
+            ],
+            "AreaID": "HL",
+            "Logic": "True",
+            "Pocket": "Baphomet",
+            "Gates": [
+                "TalkGate"
+            ],
+            "Room": "Baphomet"
+        },
+        {
+            "ID": "MegarockDoor",
+            "Name": "Megarock Door",
+            "Field": "field09",
+            "Position": [
+                -936.0,
+                24.0
+            ],
+            "AreaID": "HL",
+            "Logic": "True",
+            "Pocket": "Megarock",
+            "Gates": [
+                "ShopGate"
+            ],
+            "Room": "Megarock"
+        },
+        {
+            "ID": "HermesDoor",
+            "Name": "Hermes Door",
+            "Field": "field09",
+            "Position": [
+                -112.0,
+                -424.0
+            ],
+            "AreaID": "HL",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate (4)"
+            ],
+            "Room": "Hermes"
+        },
+        {
+            "ID": "HoenirDoor",
+            "Name": "Hoenir Door",
+            "Field": "field10",
+            "Position": [
+                -824.0,
+                24.0
+            ],
+            "AreaID": "ValhallaMain",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate (3)"
+            ],
+            "Room": "Hoenir"
+        },
+        {
+            "ID": "BargainDuckDoor",
+            "Name": "Bargain Duck Door",
+            "Field": "field10",
+            "Position": [
+                592.0,
+                -240.0
+            ],
+            "AreaID": "ValhallaMain",
+            "Logic": "True",
+            "Gates": [
+                "ShopGate",
+                "ShopGate (1)"
+            ],
+            "Room": "BargainDuck"
+        },
+        {
+            "ID": "BhagaDoor",
+            "Name": "Bhaga Door",
+            "Field": "field10",
+            "Position": [
+                -928.0,
+                -160.0
+            ],
+            "AreaID": "ValhallaMain",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate (5)"
+            ],
+            "Room": "Bhaga"
+        },
+        {
+            "ID": "PushanDoor",
+            "Name": "Pushan Door",
+            "Field": "field10",
+            "Position": [
+                -96.0,
+                432.0
+            ],
+            "AreaID": "ValhallaMain",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate"
+            ],
+            "Room": "Pushan"
+        },
+        {
+            "ID": "AtenRaBDoor",
+            "Name": "Aten-Ra B Door",
+            "Field": "field11",
+            "Position": [
+                -32.0,
+                -432.0
+            ],
+            "AreaID": "DSLMMain",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate (7)"
+            ],
+            "Room": "AtenRaB"
+        },
+        {
+            "ID": "AtenRaADoor",
+            "Name": "Aten-Ra A Door",
+            "Field": "field11",
+            "Position": [
+                67.0,
+                -48.0
+            ],
+            "AreaID": "DSLMMain",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate (4)"
+            ],
+            "Room": "AtenRaA"
+        },
+        {
+            "ID": "FairyLieutenantDoor",
+            "Name": "Fairy Lieut. Door",
+            "Field": "field11",
+            "Position": [
+                -434.0,
+                -434.0
+            ],
+            "AreaID": "DSLMMain",
+            "Logic": "HorizontalAttack",
+            "Pocket": "FairyLieutenant",
+            "Gates": [
+                "TalkGate fairy (1)",
+                "TalkGate fairy"
+            ],
+            "Room": "FairyLieutenant"
+        },
+        {
+            "ID": "AmunetDoor",
+            "Name": "Amunet Door",
+            "Field": "field11",
+            "Position": [
+                -360.0,
+                400.0
+            ],
+            "AreaID": "DSLMTop",
+            "Logic": "True",
+            "Pocket": "Amunet",
+            "Gates": [
+                "TalkGate (1)"
+            ],
+            "Room": "Amunet"
+        },
+        {
+            "ID": "KeroDoor",
+            "Name": "Kero Door",
+            "Field": "field11",
+            "Position": [
+                113.0,
+                504.0
+            ],
+            "AreaID": "DSLMMain",
+            "Logic": "True",
+            "Pocket": "Kero",
+            "Gates": [
+                "ShopGate"
+            ],
+            "Room": "Kero"
+        },
+        {
+            "ID": "SetDoor",
+            "Name": "Set Door",
+            "Field": "field11",
+            "Position": [
+                -586.0,
+                -208.0
+            ],
+            "AreaID": "DSLMMain",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate (3)"
+            ],
+            "Room": "Set"
+        },
+        {
+            "ID": "NunDoor",
+            "Name": "Nun Door",
+            "Field": "field11",
+            "Position": [
+                -244.0,
+                624.0
+            ],
+            "AreaID": "DSLMMain",
+            "Logic": "True",
+            "Pocket": "Nun",
+            "Gates": [
+                "TalkGate"
+            ],
+            "Room": "Nun"
+        },
+        {
+            "ID": "ShennongDoor",
+            "Name": "Shennong Door",
+            "Field": "field12",
+            "Position": [
+                -498.0,
+                64.0
+            ],
+            "AreaID": "ACTablet",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate"
+            ],
+            "Room": "Shennong"
+        },
+        {
+            "ID": "PanguDoor",
+            "Name": "Pangu Door",
+            "Field": "field12",
+            "Position": [
+                31.0,
+                -160.0
+            ],
+            "AreaID": "ACBottom",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate (3)",
+                "TalkGate (3)p"
+            ],
+            "Room": "Pangu"
+        },
+        {
+            "ID": "VenumDoor",
+            "Name": "Venum Door",
+            "Field": "field12",
+            "Position": [
+                318.0,
+                -464.0
+            ],
+            "AreaID": "ACBottom",
+            "Logic": "True",
+            "Pocket": "Venum",
+            "Gates": [
+                "ShopGate"
+            ],
+            "Room": "Venum"
+        },
+        {
+            "ID": "ZhuanxuDoor",
+            "Name": "Zhuanxu Door",
+            "Field": "field12",
+            "Position": [
+                802.0,
+                -240.0
+            ],
+            "AreaID": "ACWind",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate (4)",
+                "TalkGate (4)p"
+            ],
+            "Room": "Zhuanxu"
+        },
+        {
+            "ID": "FairylanDoor",
+            "Name": "Fairylan Door",
+            "Field": "field13",
+            "Position": [
+                1420.0,
+                -200.0
+            ],
+            "AreaID": "HoMRight",
+            "Logic": "True",
+            "Pocket": "Fairylan",
+            "Gates": [
+                "ShopGate"
+            ],
+            "Room": "Fairylan"
+        },
+        {
+            "ID": "AlcyoneusDoor",
+            "Name": "Alcyoneus Door",
+            "Field": "field13",
+            "Position": [
+                964.0,
+                24.0
+            ],
+            "AreaID": "HoMAwoken",
+            "Logic": "True",
+            "Pocket": "Alcyoneus",
+            "Gates": [
+                "TalkGate (2)"
+            ],
+            "Room": "Alcyoneus"
+        },
+        {
+            "ID": "EurytusDoor",
+            "Name": "Eurytus Door",
+            "Field": "field13",
+            "Position": [
+                594.0,
+                128.0
+            ],
+            "AreaID": "HoMLeft",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate"
+            ],
+            "Room": "Eurytus"
+        },
+        {
+            "ID": "PorphyrionDoor",
+            "Name": "Porphyrion Door",
+            "Field": "field13",
+            "Position": [
+                -660.0,
+                -160.0
+            ],
+            "AreaID": "HoMLeft",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate (1)"
+            ],
+            "Room": "Porphyrion"
+        },
+        {
+            "ID": "EreshkigalDoor",
+            "Name": "Ereshkigal Door",
+            "Field": "field14",
+            "Position": [
+                923.0,
+                512.0
+            ],
+            "AreaID": "EPG",
+            "Logic": "True",
+            "Pocket": "Ereshkigal",
+            "Gates": [
+                "TalkGate"
+            ],
+            "Room": "Ereshkigal"
+        },
+        {
+            "ID": "HadesDoor",
+            "Name": "Hades Door",
+            "Field": "field14",
+            "Position": [
+                -952.0,
+                -200.0
+            ],
+            "AreaID": "EPG",
+            "Logic": "True",
+            "Pocket": "Hades",
+            "Gates": [
+                "TalkGate (1)"
+            ],
+            "Room": "Hades"
+        },
+        {
+            "ID": "FairyCorporalDoor",
+            "Name": "Fairy Corporal Door",
+            "Field": "field14",
+            "Position": [
+                116.0,
+                -426.0
+            ],
+            "AreaID": "EPG",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate fairy",
+                "TalkGate fairy (1)"
+            ],
+            "Room": "FairyCorporal"
+        },
+        {
+            "ID": "IzanamiDoor",
+            "Name": "Izanami Door",
+            "Field": "field14",
+            "Position": [
+                -334.0,
+                -648.0
+            ],
+            "AreaID": "EPG",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate (3)"
+            ],
+            "Room": "Izanami"
+        },
+        {
+            "ID": "AnubisDoor",
+            "Name": "Anubis Door",
+            "Field": "field15",
+            "Position": [
+                832.0,
+                -200.0
+            ],
+            "AreaID": "EPDMain",
+            "Logic": "True",
+            "Pocket": "EPDAnubis",
+            "Gates": [
+                "TalkGate (1)"
+            ],
+            "Room": "Anubis"
+        },
+        {
+            "ID": "NetiDoor",
+            "Name": "Neti Door",
+            "Field": "field15",
+            "Position": [
+                352.0,
+                -96.0
+            ],
+            "AreaID": "EPDMain",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate"
+            ],
+            "Room": "Neti"
+        },
+        {
+            "ID": "OsirisDoor",
+            "Name": "Osiris Door",
+            "Field": "field15",
+            "Position": [
+                832.0,
+                -280.0
+            ],
+            "AreaID": "EPDMain",
+            "Logic": "True",
+            "Pocket": "Osiris",
+            "Gates": [
+                "TalkGate (2)"
+            ],
+            "Room": "Osiris"
+        },
+        {
+            "ID": "HinerDoor",
+            "Name": "Hiner Door",
+            "Field": "fieldL00",
+            "Position": [
+                -359.0,
+                -48.0
+            ],
+            "AreaID": "GateofGuidance",
+            "Logic": "True",
+            "Gates": [
+                "ShopGateNext",
+                "TalkGate",
+                "ShopGate"
+            ],
+            "Room": "Hiner"
+        },
+        {
+            "ID": "FreyjaL08Door",
+            "Name": "Freya Door",
+            "Field": "fieldL08",
+            "Position": [
+                -536.0,
+                24.0
+            ],
+            "AreaID": "EndlessCorridor",
+            "Logic": "True",
+            "Gates": [
+                "TalkGate"
+            ],
+            "Room": "FreyjaL08"
+        }
+    ],
+    "Pockets": [
+        {
+            "ID": "Venum",
+            "Name": "Venum",
+            "AreaID": "ACBottom",
+            "Entries": [
+                {
+                    "From": "ACBottom",
+                    "Logic": "Has(Claydoll Suit) or (Has(Ice Cloak) and OrbCount(4)) or (Has(Ice Cloak) and OrbCount(2) and CanWarp)"
+                }
+            ],
+            "Exits": [
+                {
+                    "To": "ACBottom",
+                    "Logic": "Has(Claydoll Suit) or (Has(Ice Cloak) and OrbCount(2))"
+                }
+            ]
+        },
+        {
+            "ID": "Mnemosyne",
+            "Name": "Mnemosyne",
+            "AreaID": "SotFGLeft",
+            "Entries": [
+                {
+                    "From": "SotFGLeft",
+                    "Logic": "PuzzleFinished(Bergelmir)"
+                }
+            ],
+            "Exits": [],
+            "Locations": [
+                {
+                    "Name": "[SFG B-4] Glossary Behind Eye (Scan)",
+                    "Logic": "Has(Hand Scanner)"
+                }
+            ]
+        },
+        {
+            "ID": "Thrymr",
+            "Name": "Thrymr",
+            "AreaID": "SotFGMain",
+            "Entries": [
+                {
+                    "From": "SotFGMain",
+                    "Logic": "Has(Birth Sigil)"
+                }
+            ],
+            "Exits": []
+        },
+        {
+            "ID": "FairyLieutenant",
+            "Name": "Fairy Lieutenant",
+            "AreaID": "DSLMMain",
+            "Entries": [
+                {
+                    "From": "DSLMMain",
+                    "Logic": "True"
+                }
+            ],
+            "Exits": [
+                {
+                    "To": "DSLMMain",
+                    "Logic": "HorizontalAttack or CanWarp"
+                }
+            ]
+        },
+        {
+            "ID": "Nebur",
+            "Name": "Nebur",
+            "AreaID": "VoD",
+            "Entries": [
+                {
+                    "From": "VoD",
+                    "Logic": "True"
+                }
+            ],
+            "Exits": [
+                {
+                    "To": "VoD",
+                    "Logic": "(Has(Talked to Xelpud)) or CanWarp"
+                }
+            ]
+        },
+        {
+            "ID": "Modro",
+            "Name": "Modro",
+            "AreaID": "VoD",
+            "Entries": [
+                {
+                    "From": "VoD",
+                    "Logic": "True"
+                }
+            ],
+            "Exits": [
+                {
+                    "To": "VoD",
+                    "Logic": "(Has(Talked to Xelpud)) or CanWarp"
+                }
+            ]
+        },
+        {
+            "ID": "Sidro",
+            "Name": "Sidro",
+            "AreaID": "VoD",
+            "Entries": [
+                {
+                    "From": "VoD",
+                    "Logic": "True"
+                }
+            ],
+            "Exits": [
+                {
+                    "To": "VoD",
+                    "Logic": "(Has(Talked to Xelpud)) or CanWarp"
+                }
+            ]
+        },
+        {
+            "ID": "AlsedanaGiltoriyo",
+            "Name": "Alsedana & Giltoriyo",
+            "AreaID": "VoD",
+            "Entries": [
+                {
+                    "From": "VoD",
+                    "Logic": "True"
+                }
+            ],
+            "Exits": [
+                {
+                    "To": "VoD",
+                    "Logic": "(Has(Talked to Xelpud)) or CanWarp"
+                }
+            ]
+        },
+        {
+            "ID": "Mulbruk",
+            "Name": "Mulbruk",
+            "AreaID": "IBMain",
+            "Entries": [
+                {
+                    "From": "IBMain",
+                    "Logic": "True"
+                }
+            ],
+            "Exits": [
+                {
+                    "To": "IBMain",
+                    "Logic": "(CanReach(AnnwfnMain)) or CanWarp"
+                }
+            ]
+        },
+        {
+            "ID": "HiroRoderick",
+            "Name": "Hiro Roderick",
+            "AreaID": "IBRight",
+            "Entries": [
+                {
+                    "From": "IBRight",
+                    "Logic": "True"
+                }
+            ],
+            "Exits": [
+                {
+                    "To": "IBRight",
+                    "Logic": "(IsDead(Cetus)) or CanWarp"
+                }
+            ]
+        },
+        {
+            "ID": "Hydlit",
+            "Name": "Hydlit",
+            "AreaID": "SotFGLeft",
+            "Entries": [
+                {
+                    "From": "SotFGLeft",
+                    "Logic": "((Has(Snow Shoes) and Has(Gale Fibula)) or CanStopTime) and PuzzleFinished(Bergelmir)",
+                    "TrickyLogic": "PuzzleFinished(Bergelmir)"
+                }
+            ],
+            "Exits": [
+                {
+                    "To": "SotFGLeft",
+                    "Logic": "(((Has(Snow Shoes) and Has(Gale Fibula)) or CanStopTime) and PuzzleFinished(Bergelmir)) or CanWarp",
+                    "TrickyLogic": "(PuzzleFinished(Bergelmir)) or CanWarp"
+                }
+            ]
+        },
+        {
+            "ID": "Pym",
+            "Name": "Pym",
+            "AreaID": "AnnwfnMain",
+            "Entries": [
+                {
+                    "From": "AnnwfnMain",
+                    "Logic": "(IsDead(Kaliya) or Has(Feather)) and Has(Glove)"
+                }
+            ],
+            "Exits": [
+                {
+                    "To": "AnnwfnMain",
+                    "Logic": "((IsDead(Kaliya) or Has(Feather)) and Has(Glove)) or CanWarp"
+                }
+            ]
+        },
+        {
+            "ID": "Yama",
+            "Name": "Yama",
+            "AreaID": "IBMain",
+            "Entries": [
+                {
+                    "From": "IBMain",
+                    "Logic": "Has(Feather) or Has(Grapple Claw) or IsDead(Cetus)",
+                    "TrickyLogic": "True"
+                }
+            ],
+            "Exits": [
+                {
+                    "To": "IBMain",
+                    "Logic": "(Has(Feather) or IsDead(Cetus)) or CanWarp",
+                    "TrickyLogic": "(True) or CanWarp"
+                }
+            ]
+        },
+        {
+            "ID": "Inanna",
+            "Name": "Inanna",
+            "AreaID": "ITRight",
+            "Entries": [
+                {
+                    "From": "ITRight",
+                    "Logic": "Has(Feather) or (Has(Grapple Claw) and CanReach(ITEntrance)) or CanReach(EPDMain) or CanReach(EPG)"
+                }
+            ],
+            "Exits": [
+                {
+                    "To": "ITRight",
+                    "Logic": "(Has(Feather) or (Has(Grapple Claw) and CanReach(ITEntrance)) or CanReach(EPDMain) or CanReach(EPG)) or CanWarp"
+                }
+            ]
+        },
+        {
+            "ID": "Mino",
+            "Name": "Mino",
+            "AreaID": "ITBottom",
+            "Entries": [
+                {
+                    "From": "ITBottom",
+                    "Logic": "Has(Feather) or Glitch(Costume Clip)",
+                    "TrickyLogic": "True"
+                }
+            ],
+            "Exits": [
+                {
+                    "To": "ITBottom",
+                    "Logic": "(Has(Feather) or Glitch(Costume Clip)) or CanWarp",
+                    "TrickyLogic": "(True) or CanWarp"
+                }
+            ]
+        },
+        {
+            "ID": "Shuhoka",
+            "Name": "Shuhoka",
+            "AreaID": "DFMain",
+            "Entries": [
+                {
+                    "From": "DFMain",
+                    "Logic": "Has(Birth Sigil)"
+                }
+            ],
+            "Exits": [
+                {
+                    "To": "DFMain",
+                    "Logic": "(Has(Birth Sigil)) or CanWarp"
+                }
+            ]
+        },
+        {
+            "ID": "Megarock",
+            "Name": "Megarock",
+            "AreaID": "HL",
+            "Entries": [
+                {
+                    "From": "HL",
+                    "Logic": "Has(Grapple Claw) and Has(Feather)"
+                }
+            ],
+            "Exits": [
+                {
+                    "To": "HL",
+                    "Logic": "(Has(Grapple Claw) and Has(Feather)) or CanWarp"
+                }
+            ]
+        },
+        {
+            "ID": "Kero",
+            "Name": "Kero",
+            "AreaID": "DSLMMain",
+            "Entries": [
+                {
+                    "From": "DSLMMain",
+                    "Logic": "Has(Feather)"
+                }
+            ],
+            "Exits": [
+                {
+                    "To": "DSLMMain",
+                    "Logic": "(Has(Feather)) or CanWarp"
+                }
+            ]
+        },
+        {
+            "ID": "Nun",
+            "Name": "Nun",
+            "AreaID": "DSLMMain",
+            "Entries": [
+                {
+                    "From": "DSLMMain",
+                    "Logic": "Has(Feather)"
+                }
+            ],
+            "Exits": [
+                {
+                    "To": "DSLMMain",
+                    "Logic": "(Has(Feather)) or CanWarp"
+                }
+            ]
+        },
+        {
+            "ID": "Fairylan",
+            "Name": "Fairylan",
+            "AreaID": "HoMRight",
+            "Entries": [
+                {
+                    "From": "HoMRight",
+                    "Logic": "Has(Claydoll Suit)"
+                }
+            ],
+            "Exits": [
+                {
+                    "To": "HoMRight",
+                    "Logic": "Has(Claydoll Suit)"
+                }
+            ]
+        },
+        {
+            "ID": "Baphomet",
+            "Name": "Baphomet",
+            "AreaID": "HL",
+            "Entries": [
+                {
+                    "From": "HL",
+                    "Logic": "HorizontalAttack or CanReach(HLSpun)"
+                }
+            ],
+            "Exits": [
+                {
+                    "To": "HL",
+                    "Logic": "HorizontalAttack or CanReach(HLSpun) or CanWarp"
+                }
+            ]
+        },
+        {
+            "ID": "ITFlash",
+            "Name": "Icefire Treetop Flash Rooms",
+            "AreaID": "ITBottom",
+            "Entries": [
+                {
+                    "From": "ITBottom",
+                    "Logic": "HorizontalAttack"
+                }
+            ],
+            "Exits": [
+                {
+                    "To": "ITBottom",
+                    "Logic": "MeleeAttack",
+                    "TrickyLogic": "MeleeAttack or HorizontalAttack"
+                }
+            ]
+        },
+        {
+            "ID": "KamiMusubi",
+            "Name": "Kami Musubi",
+            "AreaID": "TSEntrance",
+            "Entries": [
+                {
+                    "From": "TSEntrance",
+                    "Logic": "(Has(Leather Whip) and (Has(Vajra) or Has(Spaulder))) or Has(Knife) or Has(Rapier) or Has(Axe) or Has(Katana) or CanUse(Rolling Shuriken) or CanUse(Earth Spear) or CanUse(Caltrops) or CanUse(Chakram) or CanUse(Bomb) or (CanReach(TSMain) and CanUse(Flare Gun) and HorizontalAttack)"
+                }
+            ],
+            "Exits": [
+                {
+                    "To": "TSEntrance",
+                    "Logic": "HorizontalAttack"
+                },
+                {
+                    "To": "TSLeft",
+                    "Logic": "Has(Katana) or CanUse(Earth Spear) or CanUse(Bomb)"
+                },
+                {
+                    "To": "TSMain",
+                    "Logic": "Has(Knife) or Has(Katana) or Has(Rapier) or Has(Axe) or CanUse(Rolling Shuriken) or CanUse(Earth Spear) or CanUse(Caltrops) or CanUse(Bomb) or (Has(Leather Whip) and (Has(Spaulder) or Has(Vajra)))"
+                }
+            ]
+        },
+        {
+            "ID": "Alcyoneus",
+            "Name": "Alcyoneus",
+            "AreaID": "HoMAwoken",
+            "Entries": [
+                {
+                    "From": "HoMAwoken",
+                    "Logic": "IsDead(HoM Right Path)"
+                }
+            ],
+            "Exits": [],
+            "Locations": [
+                {
+                    "Name": "Crystal Skull Chest HoM",
+                    "Logic": "Has(Death Sigil)"
+                }
+            ]
+        },
+        {
+            "ID": "EPDAnubis",
+            "Name": "Eternal Prison Doom Anubis",
+            "AreaID": "EPDMain",
+            "Entries": [
+                {
+                    "From": "EPDMain",
+                    "Logic": "(Has(Maat's Feather) or Has(Claydoll Suit)) and HorizontalAttack"
+                }
+            ],
+            "Exits": [
+                {
+                    "To": "EPDMain",
+                    "Logic": "(Has(Maat's Feather) or Has(Claydoll Suit)) and HorizontalAttack"
+                }
+            ]
+        },
+        {
+            "ID": "Osiris",
+            "Name": "Osiris",
+            "AreaID": "EPDMain",
+            "Entries": [
+                {
+                    "From": "EPDAnubis",
+                    "Logic": "(Has(Maat's Feather) and Has(Djed Pillar) and (Has(Claydoll Suit) or (Has(Ice Cloak) and OrbCount(1))) and (Has(Feather) or (CanReach(EPDEntrance) and CanReach(EPG))) and ((Has(Gale Fibula) or CanStopTime) or CanReach(EPG)) and (MeleeAttack or Has(Claydoll Suit))) and Has(Talked to Anubis)",
+                    "TrickyLogic": "(Has(Maat's Feather) and Has(Djed Pillar) and (Has(Claydoll Suit) or (Has(Ice Cloak) and OrbCount(1))) and (Has(Feather) or (CanReach(EPDEntrance) and CanReach(EPG))) and (MeleeAttack or Has(Claydoll Suit))) and Has(Talked to Anubis)"
+                }
+            ],
+            "Exits": [
+                {
+                    "To": "EPDAnubis",
+                    "Logic": "(Has(Maat's Feather) and Has(Djed Pillar) and (Has(Claydoll Suit) or (Has(Ice Cloak) and OrbCount(1))) and (Has(Feather) or (CanReach(EPDEntrance) and CanReach(EPG))) and ((Has(Gale Fibula) or CanStopTime) or CanReach(EPG)) and (MeleeAttack or Has(Claydoll Suit))) and Has(Talked to Anubis)",
+                    "TrickyLogic": "(Has(Maat's Feather) and Has(Djed Pillar) and (Has(Claydoll Suit) or (Has(Ice Cloak) and OrbCount(1))) and (Has(Feather) or (CanReach(EPDEntrance) and CanReach(EPG))) and (MeleeAttack or Has(Claydoll Suit))) and Has(Talked to Anubis)"
+                }
+            ]
+        },
+        {
+            "ID": "Amunet",
+            "Name": "Amunet",
+            "AreaID": "DSLMTop",
+            "Entries": [
+                {
+                    "From": "DSLMTop",
+                    "Logic": "Has(Feather) or CanWarp or HorizontalAttack or CanUse(Bomb)"
+                }
+            ],
+            "Exits": [
+                {
+                    "To": "DSLMTop",
+                    "Logic": "HorizontalAttack"
+                },
+                {
+                    "To": "DSLMMain",
+                    "Logic": "CanUse(Bomb)"
+                }
+            ],
+            "Locations": [
+                {
+                    "Name": "Crystal Skull Chest DLM",
+                    "Logic": "SkullCount(1) and HorizontalAttack"
+                },
+                {
+                    "Name": "La Mulana Chest",
+                    "Logic": "CanUse(Bomb)"
+                },
+                {
+                    "Name": "[DSLM B-3] Use Crystal Skull Item Pot",
+                    "Logic": "HorizontalAttack"
+                },
+                {
+                    "Name": "[DSLM B-3] Bombable Wall Coin Pot",
+                    "Logic": "CanUse(Bomb)"
+                }
+            ]
+        },
+        {
+            "ID": "Ereshkigal",
+            "Name": "Ereshkigal",
+            "AreaID": "EPG",
+            "Entries": [
+                {
+                    "From": "EPG",
+                    "Logic": "((Has(Feather) or Has(Grapple Claw)) and HorizontalAttack) or IsDead(Vidofnir)"
+                }
+            ],
+            "Exits": [
+                {
+                    "To": "EPG",
+                    "Logic": "HorizontalAttack or IsDead(Vidofnir)"
+                }
+            ],
+            "Locations": [
+                {
+                    "Name": "[EPG F-2] Right of Prison Cells Coin Pot",
+                    "Logic": "(HorizontalAttack and CanWarp) or IsDead(Vidofnir)"
+                }
+            ]
+        },
+        {
+            "ID": "EPGLeft",
+            "Name": "Eternal Prison Gloom Left",
+            "AreaID": "EPG",
+            "Entries": [
+                {
+                    "From": "EPG",
+                    "Logic": "Has(Enga Musica)"
+                }
+            ],
+            "Exits": [
+                {
+                    "To": "EPDMain",
+                    "Logic": "PuzzleFinished(Garm Statue Puzzle) and (Has(Claydoll Suit) or (Has(Ice Cloak) and OrbCount(1)) or Has(Grapple Claw)) and Has(Feather)"
+                },
+                {
+                    "To": "EPDTop",
+                    "Logic": "PuzzleFinished(Garm Statue Puzzle) and Has(Death Sigil)"
+                }
+            ],
+            "Locations": [
+                {
+                    "Name": "Garm Statue Puzzle",
+                    "Logic": "Has(Feather) and CanChant(Fire) and CanChant(Earth) and CanChant(Sun)"
+                },
+                {
+                    "Name": "Mother Mantra Mural",
+                    "Logic": "CanUse(Bomb) and Has(Snapshot)"
+                },
+                {
+                    "Name": "[EPG C-5] Mantra Mural Item Pot",
+                    "Logic": "HorizontalAttack"
+                },
+                {
+                    "Name": "Ratatoskr 4",
+                    "Logic": "Has(Feather) and IsDead(Ratatoskr 3) and (((Has(Chain Whip) or Has(Axe)) and OrbCount(7)) or ((Has(Flail Whip) or Has(Katana)) and OrbCount(6)) or (CanUse(Pistol) and OrbCount(5)))",
+                    "HardLogic": "Has(Feather) and IsDead(Ratatoskr 3)"
+                },
+                {
+                    "Name": "Ankh Jewel",
+                    "Logic": "IsDead(Ratatoskr 4)"
+                },
+                {
+                    "Name": "[EPG B-6] Below Garm Statue Coin Pot",
+                    "Logic": "PuzzleFinished(Garm Statue Puzzle)"
+                },
+                {
+                    "Name": "Bomb Puzzle Reward",
+                    "Logic": "Has(Key Fairy) and Has(Life Sigil) and PuzzleFinished(Garm Statue Puzzle)"
+                },
+                {
+                    "Name": "[EPG C-6] Weapon Vault Upper Item Pot",
+                    "Logic": "PuzzleFinished(Garm Statue Puzzle)"
+                },
+                {
+                    "Name": "[EPG C-6] Weapon Vault Lower Item Pot",
+                    "Logic": "PuzzleFinished(Garm Statue Puzzle) and HorizontalAttack"
+                }
+            ]
+        },
+        {
+            "ID": "Hades",
+            "Name": "Hades",
+            "AreaID": "EPG",
+            "Entries": [
+                {
+                    "From": "EPGLeft",
+                    "Logic": "Has(Feather)"
+                }
+            ],
+            "Exits": [
+                {
+                    "To": "EPGLeft",
+                    "Logic": "Has(Feather)"
+                }
+            ]
+        }
+    ],
+    "Rooms": [
+        {
+            "ID": "Ve",
+            "Name": "Ve",
+            "Locations": [
+                {
+                    "Name": "[ROY E-6] NPC Glossary (Ve)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Vili",
+            "Name": "Vili",
+            "Locations": [
+                {
+                    "Name": "[ROY E-4] NPC Glossary (Vili)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Sigyn",
+            "Name": "Sigyn",
+            "Locations": [
+                {
+                    "Name": "[ROY B-3] NPC Glossary (Sigyn)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Korobock",
+            "Name": "Korobock",
+            "Locations": [
+                {
+                    "Name": "[ROY C-5] NPC Glossary (Korobock)",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Korobock Shop 1",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Korobock Shop 2",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Korobock Shop 3",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Xelpud",
+            "Name": "Xelpud",
+            "Locations": [
+                {
+                    "Name": "Xelpud Item",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Nebur",
+            "Name": "Nebur",
+            "Locations": [
+                {
+                    "Name": "Nebur Shop 1",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Nebur Shop 2",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Nebur Shop 3",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "AlsedanaGiltoriyo",
+            "Name": "Alsedana",
+            "Locations": [
+                {
+                    "Name": "Alsedana Item",
+                    "Logic": "IsDead(Vritra) or (GuardianKills(6) and CanReach(VoD))"
+                }
+            ]
+        },
+        {
+            "ID": "Modro",
+            "Name": "Modro",
+            "Locations": [
+                {
+                    "Name": "[VOD E-4] NPC Glossary (Modro)",
+                    "Logic": "Has(Ruins Encyclopedia)"
+                },
+                {
+                    "Name": "Modro Shop 1",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Modro Shop 2",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Modro Shop 3",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Sidro",
+            "Name": "Sidro",
+            "Locations": [
+                {
+                    "Name": "[VOD E-4] NPC Glossary (Sidro)",
+                    "Logic": "Has(Ruins Encyclopedia)"
+                },
+                {
+                    "Name": "Sidro Shop 1",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Sidro Shop 2",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Sidro Shop 3",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Freyr",
+            "Name": "Frey",
+            "Locations": []
+        },
+        {
+            "ID": "Pym",
+            "Name": "Pym",
+            "Locations": [
+                {
+                    "Name": "[ANN D-1] NPC Glossary (Pym)",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Pym Shop 1",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Pym Shop 2",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Pym Shop 3",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Voluspa",
+            "Name": "Voluspa",
+            "Locations": [
+                {
+                    "Name": "[ANN D-4] NPC Glossary (Voluspa)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Peibalusa",
+            "Name": "Peibalusa",
+            "Locations": [
+                {
+                    "Name": "[IB E-1] NPC Glossary (Peibalusa)",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Peibalusa Shop 1",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Peibalusa Shop 2",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Peibalusa Shop 3",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Yama",
+            "Name": "Yama",
+            "Locations": [
+                {
+                    "Name": "[IB E-6] NPC Glossary (Yama)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Soma",
+            "Name": "Soma",
+            "Locations": [
+                {
+                    "Name": "[IB F-2] NPC Glossary (Soma)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Mulbruk",
+            "Name": "Mulbruk",
+            "Locations": [
+                {
+                    "Name": "Mulbruk Item",
+                    "Logic": "GuardianKills(4)"
+                }
+            ]
+        },
+        {
+            "ID": "Kubera",
+            "Name": "Kubera",
+            "Locations": [
+                {
+                    "Name": "[IB B-2] NPC Glossary (Kubera)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Alviss",
+            "Name": "Alviss",
+            "Locations": [
+                {
+                    "Name": "[IB G-7] NPC Glossary (Alviss)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "HiroRoderick",
+            "Name": "Hiro Roderick",
+            "Locations": [
+                {
+                    "Name": "[IB G-6] NPC Glossary (Hiro Roderick)",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Hiro Roderick Shop 1",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Hiro Roderick Shop 2",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Hiro Roderick Shop 3",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Flash6",
+            "Name": "Bounce Shot",
+            "Locations": []
+        },
+        {
+            "ID": "Flash8",
+            "Name": "Miracle Witch",
+            "Locations": []
+        },
+        {
+            "ID": "Flash2",
+            "Name": "Rose & Camellia",
+            "Locations": []
+        },
+        {
+            "ID": "Flash1",
+            "Name": "Death Village",
+            "Locations": []
+        },
+        {
+            "ID": "BTK",
+            "Name": "BTK",
+            "Locations": [
+                {
+                    "Name": "[IT A-1] NPC Glossary (Porque Item Shop)",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "BTK Shop 1",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "BTK Shop 2",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "BTK Shop 3",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Flash5",
+            "Name": "Mekuri Master",
+            "Locations": []
+        },
+        {
+            "ID": "Flash4",
+            "Name": "Space Capstar",
+            "Locations": []
+        },
+        {
+            "ID": "Sinmara",
+            "Name": "Sinmara",
+            "Locations": [
+                {
+                    "Name": "[IT C-3] NPC Glossary (Sinmara)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Inanna",
+            "Name": "Inanna",
+            "Locations": [
+                {
+                    "Name": "[IT F-3] NPC Glossary (Inanna)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Modgud",
+            "Name": "Modgud",
+            "Locations": [
+                {
+                    "Name": "[IT F-3] NPC Glossary (Modgud)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Flash7",
+            "Name": "FDC",
+            "Locations": []
+        },
+        {
+            "ID": "Flash3",
+            "Name": "Lonely House",
+            "Locations": []
+        },
+        {
+            "ID": "Mino",
+            "Name": "Mino",
+            "Locations": [
+                {
+                    "Name": "[IT C-4] NPC Glossary (Mino the Bomb Guy)",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Mino Shop 1",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Mino Shop 2",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Mino Shop 3",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Shuhoka",
+            "Name": "Shuhoka",
+            "Locations": [
+                {
+                    "Name": "[DF B-5] NPC Glossary (Shuhoka)",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Shuhoka Shop 1",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Shuhoka Shop 2",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Shuhoka Shop 3",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Brokkr",
+            "Name": "Brokkr",
+            "Locations": [
+                {
+                    "Name": "[DF A-3] NPC Glossary (Brokkr)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Eitri",
+            "Name": "Eitri",
+            "Locations": [
+                {
+                    "Name": "[DF A-3] NPC Glossary (Eitri)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Hermod",
+            "Name": "Hermod",
+            "Locations": [
+                {
+                    "Name": "[DF D-4] NPC Glossary (Hermod)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Tyr",
+            "Name": "Tyr",
+            "Locations": [
+                {
+                    "Name": "[DF E-4] NPC Glossary (Tyr)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Thor",
+            "Name": "Thor",
+            "Locations": [
+                {
+                    "Name": "[DF C-2] NPC Glossary (Thor)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Mnemosyne",
+            "Name": "Mnemosyne",
+            "Locations": [
+                {
+                    "Name": "[SFG B-4] NPC Glossary (Mnemosyne's Remains)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "FairyGeneral",
+            "Name": "Fairy General",
+            "Locations": [
+                {
+                    "Name": "[SFG C-4] NPC Glossary (Fairy Guild General)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Thrymr",
+            "Name": "Thrymr",
+            "Locations": [
+                {
+                    "Name": "[SFG D-5] NPC Glossary (Thrymr)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Gerd",
+            "Name": "Gerd",
+            "Locations": [
+                {
+                    "Name": "[SFG E-4] NPC Glossary (Gerd)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Hydlit",
+            "Name": "Hydlit",
+            "Locations": [
+                {
+                    "Name": "[SFG A-5] NPC Glossary (Hydlit)",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Hydlit Shop 1",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Hydlit Shop 2",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Hydlit Shop 3",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Nekhbet",
+            "Name": "Nekhbet",
+            "Locations": [
+                {
+                    "Name": "[GOTD A-4] NPC Glossary (Nekhbet)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "NekhbetFlipped",
+            "Name": "Nekhbet Flip",
+            "Locations": [
+                {
+                    "Name": "[GOTD A-4] NPC Glossary (Nekhbet)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Thoth",
+            "Name": "Thoth",
+            "Locations": [
+                {
+                    "Name": "[GOTD B-5] NPC Glossary (Thoth)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Nephthys",
+            "Name": "Nephthys",
+            "Locations": [
+                {
+                    "Name": "[GOTD D-6] NPC Glossary (Nephthys)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Isis",
+            "Name": "Isis",
+            "Locations": [
+                {
+                    "Name": "[GOTD D-4] NPC Glossary (Isis)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "HorusRa",
+            "Name": "Horus / Ra",
+            "Locations": [
+                {
+                    "Name": "[GOTD E-5] NPC Glossary (Ra)",
+                    "Logic": "CanReach(DSLMMain) and PuzzleFinished(White Pedestals)"
+                },
+                {
+                    "Name": "[GOTD E-5] NPC Glossary (Horus)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Aytum",
+            "Name": "Aytum",
+            "Locations": [
+                {
+                    "Name": "[GOTD B-3] NPC Glossary (Aytum)",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Aytum Shop 1",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Aytum Shop 2",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Aytum Shop 3",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Amen",
+            "Name": "Amen",
+            "Locations": [
+                {
+                    "Name": "[GOTD B-2] NPC Glossary (Amen)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Izanagi",
+            "Name": "Izanagi",
+            "Locations": [
+                {
+                    "Name": "[TS C-3] NPC Glossary (Izanagi)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "AshGeen",
+            "Name": "Ash Geen",
+            "Locations": [
+                {
+                    "Name": "[TS C-4] NPC Glossary (Ash Geen)",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Ash Geen Shop 1",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Ash Geen Shop 2",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Ash Geen Shop 3",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Shitateruhime",
+            "Name": "Shitateruhime",
+            "Locations": [
+                {
+                    "Name": "[TS D-7] NPC Glossary (Shitateruhime)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "KamiMusubi",
+            "Name": "Kami-musubi",
+            "Locations": [
+                {
+                    "Name": "[TS D-1] NPC Glossary (Kami-musubi)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Amenotokotachi",
+            "Name": "Amenotokotachi",
+            "Locations": [
+                {
+                    "Name": "[TS D-6] NPC Glossary (Amenotokotachi)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Eros",
+            "Name": "Eros",
+            "Locations": [
+                {
+                    "Name": "[HL A-3] NPC Glossary (Eros)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Orpheus",
+            "Name": "Orpheus",
+            "Locations": [
+                {
+                    "Name": "[HL A-2] NPC Glossary (Orpheus)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Baphomet",
+            "Name": "Baphomet",
+            "Locations": [
+                {
+                    "Name": "[HL B-1] NPC Glossary (Baphomet)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Megarock",
+            "Name": "Megarock",
+            "Locations": [
+                {
+                    "Name": "[HL A-3] NPC Glossary (Megarock)",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Megarock Shop 1",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Megarock Shop 2",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Megarock Shop 3",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Hermes",
+            "Name": "Hermes",
+            "Locations": [
+                {
+                    "Name": "[HL C-5] NPC Glossary (Hermes)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Hoenir",
+            "Name": "Hoenir",
+            "Locations": [
+                {
+                    "Name": "[VAL A-3] NPC Glossary (Hoenir)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "BargainDuck",
+            "Name": "Bargain Duck",
+            "Locations": [
+                {
+                    "Name": "[VAL D-4] NPC Glossary (Bargain Duck)",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Bargain Duck Shop 1",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Bargain Duck Shop 2",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Bargain Duck Shop 3",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Bhaga",
+            "Name": "Bhaga",
+            "Locations": [
+                {
+                    "Name": "[VAL A-4] NPC Glossary (Bhaga)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Pushan",
+            "Name": "Pushan",
+            "Locations": [
+                {
+                    "Name": "[VAL C-1] NPC Glossary (Pushan)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "AtenRaB",
+            "Name": "Aten-Ra B",
+            "Locations": [
+                {
+                    "Name": "[DSLM C-6] Glossary after Aten-Ra Defeated",
+                    "Logic": "IsDead(Aten Ra)"
+                }
+            ]
+        },
+        {
+            "ID": "AtenRaA",
+            "Name": "Aten-Ra A",
+            "Locations": []
+        },
+        {
+            "ID": "FairyLieutenant",
+            "Name": "Fairy Lieut.",
+            "Locations": [
+                {
+                    "Name": "[DSLM B-6] NPC Glossary (Fairy Guild Lieutenant)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Amunet",
+            "Name": "Amunet",
+            "Locations": [
+                {
+                    "Name": "[DSLM B-3] NPC Glossary (Amunet)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Kero",
+            "Name": "Kero",
+            "Locations": [
+                {
+                    "Name": "[DSLM C-2] NPC Glossary (Kero)",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Kero Shop 1",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Kero Shop 2",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Kero Shop 3",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Set",
+            "Name": "Set",
+            "Locations": [
+                {
+                    "Name": "[DSLM B-5] NPC Glossary (Set)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Nun",
+            "Name": "Nun",
+            "Locations": [
+                {
+                    "Name": "[DSLM B-2] NPC Glossary (Nun)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Shennong",
+            "Name": "Shennong",
+            "Locations": [
+                {
+                    "Name": "[AC A-4] NPC Glossary (Shennong)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Pangu",
+            "Name": "Pangu",
+            "Locations": [
+                {
+                    "Name": "[AC C-5] NPC Glossary (Pangu)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Venum",
+            "Name": "Venum",
+            "Locations": [
+                {
+                    "Name": "[AC C-6] NPC Glossary (Venum)",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Venum Shop 1",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Venum Shop 2",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Venum Shop 3",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Zhuanxu",
+            "Name": "Zhuanxu",
+            "Locations": [
+                {
+                    "Name": "[AC D-5] NPC Glossary (Zhuanxu)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Fairylan",
+            "Name": "Fairylan",
+            "Locations": [
+                {
+                    "Name": "[HOM G-4] NPC Glossary (Fairylan)",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Fairylan Shop 1",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Fairylan Shop 2",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Fairylan Shop 3",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Alcyoneus",
+            "Name": "Alcyoneus",
+            "Locations": [
+                {
+                    "Name": "[HOM F-3] NPC Glossary (Alcyoneus)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Eurytus",
+            "Name": "Eurytus",
+            "Locations": [
+                {
+                    "Name": "[HOM E-2] NPC Glossary (Eurytus)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Porphyrion",
+            "Name": "Porphyrion",
+            "Locations": [
+                {
+                    "Name": "[HOM B-4] NPC Glossary (Porphyrion)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Ereshkigal",
+            "Name": "Ereshkigal",
+            "Locations": [
+                {
+                    "Name": "[EPG F-2] NPC Glossary (Ereshkigal)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Hades",
+            "Name": "Hades",
+            "Locations": [
+                {
+                    "Name": "[EPG B-5] NPC Glossary (Hades)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "FairyCorporal",
+            "Name": "Fairy Corporal",
+            "Locations": [
+                {
+                    "Name": "[EPG D-6] NPC Glossary (Fairy Guild Corporal)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Izanami",
+            "Name": "Izanami",
+            "Locations": [
+                {
+                    "Name": "[EPG C-7] NPC Glossary (Izanami)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Anubis",
+            "Name": "Anubis",
+            "Locations": [
+                {
+                    "Name": "[EPD E-5] NPC Glossary (Anubis)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Neti",
+            "Name": "Neti",
+            "Locations": [
+                {
+                    "Name": "[EPD D-4] NPC Glossary (Neti)",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Osiris",
+            "Name": "Osiris",
+            "Locations": [
+                {
+                    "Name": "[EPD E-5] NPC Glossary (Osiris)",
+                    "Logic": "True"
+                },
+                {
+                    "Name": "Osiris Item",
+                    "Logic": "True"
+                }
+            ]
+        },
+        {
+            "ID": "Hiner",
+            "Name": "Hiner",
+            "Locations": [
+                {
+                    "Name": "[GOG B-4] NPC Glossary (Hiner)",
+                    "Logic": "Has(Ruins Encyclopedia) or (CanReach(Gate of Illusion) and HorizontalAttack and GuardianKills(3))"
+                },
+                {
+                    "Name": "Hiner Shop 1",
+                    "Logic": "CanReach(Gate of Illusion) and HorizontalAttack"
+                },
+                {
+                    "Name": "Hiner Shop 2",
+                    "Logic": "CanReach(Gate of Illusion) and HorizontalAttack"
+                },
+                {
+                    "Name": "Hiner Shop 3",
+                    "Logic": "CanReach(Gate of Illusion) and HorizontalAttack"
+                },
+                {
+                    "Name": "Hiner Shop 4",
+                    "Logic": "CanReach(Gate of Illusion) and HorizontalAttack and GuardianKills(3)"
+                }
+            ]
+        },
+        {
+            "ID": "FreyjaL08",
+            "Name": "Freya",
+            "Locations": [
+                {
+                    "Name": "Freyas Item",
+                    "Logic": "True"
+                }
+            ]
+        }
+    ]
+}

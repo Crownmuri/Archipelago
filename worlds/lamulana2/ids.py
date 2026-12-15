@@ -532,6 +532,22 @@ class ItemID(IntEnum):
     # progression, and deliberately do NOT count toward OrbCount.
     SacredOrbBonus = 824
 
+    # NPC events
+    XelpudTalk = 825
+    HadesTalk = 826
+    FreyrTalk = 827
+    VoluspaTalk = 828
+    PendantDelivered = 829
+    HorusTalk = 830
+    AtenRaATalk = 831
+    AtenRaBTalk = 832
+    AnubisTalk = 833
+    LightScytheDelivered = 834
+    ErosTalk = 835
+    BrokkrTalk = 836
+    EitriTalk = 837
+    ShennongTalk = 838
+
     # -------------------------------------------------------------------------
     # AP Trash
     # -------------------------------------------------------------------------
@@ -1472,6 +1488,24 @@ class LocationID(IntEnum):
     SurtrObliterated = 320
     EchidnaObliterated = 321
     HelObliterated = 322
+
+    # -------------------------------------------------------------------------
+    # NPC Events
+    # -------------------------------------------------------------------------
+    XelpudTalk = 323
+    HadesTalk = 324
+    FreyrTalk = 325
+    VoluspaTalk = 326
+    PendantDelivered = 327
+    HorusTalk = 328
+    AtenRaATalk = 329
+    AtenRaBTalk = 330
+    AnubisTalk = 331
+    LightScytheDelivered = 332
+    ErosTalk = 333
+    BrokkrTalk = 334
+    EitriTalk = 335
+    ShennongTalk = 336
 
     # -------------------------------------------------------------------------
     # Pot Locations (potsanity)
@@ -5075,6 +5109,22 @@ LOGIC_FLAG_LOCATION_IDS = {
     LocationID.FishSlimeZero: "Fish-Slime Zero",
     LocationID.EvilFishCrystal: "Evil Fish Crystal",
     LocationID.FishGearmk2turboR: "Fish-Gear mk-2 turboR",
+
+    # NPC events
+    LocationID.XelpudTalk: "Talked to Xelpud",
+    LocationID.HadesTalk: "Talked to Hades",
+    LocationID.FreyrTalk: "Talked to Frey",
+    LocationID.VoluspaTalk: "Talked to Voluspa",
+    LocationID.PendantDelivered: "Freya's Pendant Delivered",
+    LocationID.HorusTalk: "Talked to Horus",
+    LocationID.AtenRaATalk: "Talked to Aten-Ra A",
+    LocationID.AtenRaBTalk: "Talked to Aten-Ra B",
+    LocationID.AnubisTalk: "Talked to Anubis",
+    LocationID.LightScytheDelivered: "Light Scythe Delivered",
+    LocationID.ErosTalk: "Talked to Eros",
+    LocationID.BrokkrTalk: "Talked to Brokkr",
+    LocationID.EitriTalk: "Talked to Eitri",
+    LocationID.ShennongTalk: "Talked to Shennong",
 }
 
 LOGIC_FLAG_ITEM_IDS = {
@@ -5150,6 +5200,22 @@ LOGIC_FLAG_ITEM_IDS = {
     ItemID.FishSlimeZero,
     ItemID.EvilFishCrystal,
     ItemID.FishGearmk2turboR,
+
+    # NPC Events
+    ItemID.XelpudTalk,
+    ItemID.HadesTalk,
+    ItemID.FreyrTalk,
+    ItemID.VoluspaTalk,
+    ItemID.PendantDelivered,
+    ItemID.HorusTalk,
+    ItemID.AtenRaATalk,
+    ItemID.AtenRaBTalk,
+    ItemID.AnubisTalk,
+    ItemID.LightScytheDelivered,
+    ItemID.ErosTalk,
+    ItemID.BrokkrTalk,
+    ItemID.EitriTalk,
+    ItemID.ShennongTalk,
 }
 
 LOGIC_FLAG_MAP = {
@@ -5224,6 +5290,22 @@ LOGIC_FLAG_MAP = {
     "Fish-Slime Zero": ItemID.FishSlimeZero,
     "Evil Fish Crystal": ItemID.EvilFishCrystal,
     "Fish-Gear mk-2 turboR": ItemID.FishGearmk2turboR,
+
+    # NPC Events
+    "Talked to Xelpud": ItemID.XelpudTalk,
+    "Talked to Hades": ItemID.HadesTalk,
+    "Talked to Frey": ItemID.FreyrTalk,
+    "Talked to Voluspa": ItemID.VoluspaTalk,
+    "Freya's Pendant Delivered": ItemID.PendantDelivered,
+    "Talked to Horus": ItemID.HorusTalk,
+    "Talked to Aten-Ra A": ItemID.AtenRaATalk,
+    "Talked to Aten-Ra B": ItemID.AtenRaBTalk,
+    "Talked to Anubis": ItemID.AnubisTalk,
+    "Light Scythe Delivered": ItemID.LightScytheDelivered,
+    "Talked to Eros": ItemID.ErosTalk,
+    "Talked to Brokkr": ItemID.BrokkrTalk,
+    "Talked to Eitri": ItemID.EitriTalk,
+    "Talked to Shennong": ItemID.ShennongTalk,
 }
 ORIGINAL_SHOP_ITEMS = {
     ItemID.YagooMapReader, 

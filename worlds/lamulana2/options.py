@@ -468,6 +468,13 @@ class GateEntrances(Toggle):
     """Shuffle gate entrances."""
     display_name = "Gate Entrances"
 
+class NpcEntrances(Toggle):
+    """Shuffle most NPC doors as entrances. 
+    Hot Spring NPCs and NPCs doors that trigger cutscenes stay vanilla.
+    NPCs can only be behind gate transitions (no ladders etc.).
+    Xelpud and Nebur are fixed with VoD start."""
+    display_name = "NPC Entrances"
+
 class UniqueTransitions(Toggle):
     """Shuffle unique transitions.
     (e.g. Annwfn -> Immortal Battlefield / Takamagahara Shrine -> Heaven's Labyrinth)"""
@@ -477,8 +484,7 @@ class FullRandomEntrances(Choice):
     """How the enabled randomized entrances are shuffled.
     Standard: each entrance type shuffles only with its own kind.
     Crossed: all enabled entrance types are mixed into one pool. 
-    Insanity: mixed into one pool AND decoupled. Going back through the door you
-    just came out of does NOT return you where you came from. 
+    Insanity: mixed into one pool AND decoupled. 
     Note: [Warp to Start] is considered in logic for Insanity."""
     display_name = "Full Random Entrances"
     option_standard = 0
@@ -746,6 +752,7 @@ class LM2Options(PerGameCommonOptions):
     vertical_entrances: VerticalEntrances
     gate_entrances: GateEntrances
     unique_transitions: UniqueTransitions
+    npc_entrances: NpcEntrances
     full_random_entrances: FullRandomEntrances
     include_dlc_entrances: IncludeDLCEntrances
     prevent_area_loops: PreventAreaLoops
@@ -817,8 +824,8 @@ option_groups: List[OptionGroup] = [
         RemoveIcefireTreetopStatue, RandomCursedChests, CursedChestCount,
     ]),
     OptionGroup("Entrance Randomizer", [
-        HorizontalEntrances, VerticalEntrances, GateEntrances, UniqueTransitions,
-        FullRandomEntrances, IncludeDLCEntrances, PreventAreaLoops,
+        HorizontalEntrances, VerticalEntrances, GateEntrances, NpcEntrances, 
+        UniqueTransitions, FullRandomEntrances, IncludeDLCEntrances, PreventAreaLoops,
         SoulGateEntrances, IncludeNineSoulGates, RandomSoulGateValue,
         RandomSoulGateValuePool,
     ]),

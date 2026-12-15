@@ -233,6 +233,10 @@ class LM2Location(Location):
         # Roaming enemy-glossary locations express reachability entirely via
         # CanReach(...) in their logic, so skip the single-parent-area gate.
         self.bypass_parent_gate: bool = loc_def.bypass_parent_gate
+        # npc_entrances: a location moved into an NPC room region gates on that
+        # region instead of its World.json area (npc_doors.move_location_to_room).
+        # parent_area keeps the vanilla area for area-keyed bookkeeping.
+        self.gate_region = None
 
         self.is_locked: bool = False
         self.random_placement: bool = False
@@ -352,7 +356,10 @@ class LM2Location(Location):
             # Fast path: check parent-area reachability via AP's region graph
             # directly (no PlayerStateAdapter allocation). Roaming enemy-glossary
             # locations skip this — their logic's CanReach(...) covers it.
-            if not self.bypass_parent_gate:
+            if self.gate_region is not None:
+                if not state.can_reach(self.gate_region, "Region", self.player):
+                    return False
+            elif not self.bypass_parent_gate:
                 regions_by_area = getattr(world, 'regions_by_area_id', None)
                 if regions_by_area:
                     region = regions_by_area.get(self.parent_area)
@@ -374,7 +381,11 @@ class LM2Location(Location):
     def can_access_with_adapter(self, lm2_state: PlayerStateAdapter) -> bool:
         use_compiled = (self._compiled_rule is not None
                         and not getattr(lm2_state, "force_tree_eval", False))
-        if self.bypass_parent_gate:
+        if self.bypass_parent_gate or self.gate_region is not None:
+            if (self.gate_region is not None
+                    and not lm2_state.state.can_reach(self.gate_region, "Region",
+                                                      self.player)):
+                return False
             if use_compiled:
                 return self._compiled_rule(lm2_state.state)
             return self._logic_tree.evaluate(lm2_state)

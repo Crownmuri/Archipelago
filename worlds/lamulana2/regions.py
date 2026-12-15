@@ -36,6 +36,7 @@ class ExitType(Enum):
     Elevator = "Elevator"
     Altar = "Altar"
     SpiralGate = "SpiralGate"
+    NpcDoor = "NpcDoor"
 
 
 # ============================================================
@@ -182,6 +183,11 @@ class LM2Entrance(Entrance):
         # For checking state to prevent infinite recursion
         self.checking = False
 
+        # npc_entrances pockets: an exit whose parent region is a pocket (a
+        # sub-region with no AreaID of its own) gates on that region instead
+        # of its borrowed parent_area (npc_doors.create_npc_regions).
+        self.gate_region = None
+
         if world is not None:
             try:
                 self._compiled_rule = self._logic_tree.compile(world)
@@ -227,7 +233,10 @@ class LM2Entrance(Entrance):
         if self._compiled_rule is not None:
             # Fast path: parent-area check via AP region graph, then compiled rule.
             world = self._world
-            if world is not None:
+            if self.gate_region is not None:
+                if not state.can_reach(self.gate_region, "Region", self.player):
+                    return False
+            elif world is not None:
                 regions_by_area = getattr(world, 'regions_by_area_id', None)
                 if regions_by_area:
                     region = regions_by_area.get(self.parent_area)
@@ -248,6 +257,13 @@ class LM2Entrance(Entrance):
         return self.can_access_with_adapter(lm2_state)
 
     def can_access_with_adapter(self, lm2_state) -> bool:
+        if self.gate_region is not None:
+            if not lm2_state.state.can_reach(self.gate_region, "Region", self.player):
+                return False
+            if (self._compiled_rule is not None
+                    and not getattr(lm2_state, "force_tree_eval", False)):
+                return self._compiled_rule(lm2_state.state)
+            return self._logic_tree.evaluate(lm2_state)
         if (self._compiled_rule is not None
                 and not getattr(lm2_state, "force_tree_eval", False)):
             return (
@@ -283,8 +299,12 @@ def _shuffleable_exits(world) -> list:
     if opts.unique_transitions:
         shuffle_types |= {ExitType.OneWay, ExitType.Pyramid,
                            ExitType.Start, ExitType.Altar}
+    if getattr(opts, "npc_entrances", False):
+        shuffle_types.add(ExitType.NpcDoor)
 
     from .entrances import INCLUDE_DESPITE_FALSE, DLC_EXIT_IDS
+    from .npc_doors import forced_vanilla_doors
+    forced_doors = forced_vanilla_doors(world)
 
     include_dlc = bool(getattr(opts, "include_dlc_entrances", False))
 
@@ -297,6 +317,9 @@ def _shuffleable_exits(world) -> list:
                 continue
             # DLC exits only enter the ER pool when the player opts in (owns the DLC).
             if not include_dlc and exit_.game_exit_id in DLC_EXIT_IDS:
+                continue
+            # npc_entrances: Xelpud / Nebur doors are pinned vanilla.
+            if getattr(exit_, "npc_door_id", None) in forced_doors:
                 continue
             logic = (exit_._original_logic or '').strip().lower()
             # Skip logic=False exits UNLESS they are in INCLUDE_DESPITE_FALSE.

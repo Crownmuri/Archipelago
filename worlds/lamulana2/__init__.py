@@ -363,13 +363,19 @@ class LaMulana2World(World):
         if self.starting_area != AreaID.VoD:
             all_locations.update(self._get_starting_shop_locations())
 
+        # npc_entrances: NPC rooms + door spots, and re-home the NPC locations
+        # into their rooms (npc_doors.py). Off: nothing changes.
+        from .npc_doors import npc_enabled, create_npc_regions
+        npc_events = (create_npc_regions(self, regions, all_locations)
+                      if npc_enabled(self) else [])
+
         included_locations = {}
 
         for key, loc in all_locations.items():
             if not self._should_include_location(loc):
                 continue
 
-            region = regions[loc.parent_area]
+            region = getattr(loc, "npc_room_region", None) or regions[loc.parent_area]
             region.locations.append(loc)
             loc.parent_region = region
 
@@ -379,6 +385,11 @@ class LaMulana2World(World):
                 loc.progress_type = LocationProgressType.EXCLUDED
 
             included_locations[key] = loc
+
+        for npc_event in npc_events:
+            npc_event.npc_room_region.locations.append(npc_event)
+            npc_event.parent_region = npc_event.npc_room_region
+            included_locations[npc_event.game_location_id] = npc_event
 
         self.locations = included_locations
 
@@ -790,7 +801,12 @@ class LaMulana2World(World):
             return
 
         opts = self.options
-        any_structural = self._any_structural_er()
+        # npc_entrances runs through the structural pass too. It is kept out of
+        # _any_structural_er() on purpose: that also decides whether a pocket
+        # starting area can be escaped, and NPC rooms are dead ends that never
+        # reconnect a pocket.
+        from .npc_doors import npc_enabled
+        any_structural = self._any_structural_er() or npc_enabled(self)
         # Value-only soul gate pass: vanilla pairings, but values may
         # still need rewriting (random_soul_gate_value, include_nine_soul_gates,
         # or the random_dissonance Spiral Boat cost).
@@ -1184,6 +1200,8 @@ class LaMulana2World(World):
             "shop_entries": shop_entries,
             "entrance_pairs": self.randomizer.get_entrance_pairs(),
             "decoupled_entrances": int(self.options.full_random_entrances.decoupled),
+            "npc_entrances": bool(self.options.npc_entrances),
+            "npc_door_map": dict(getattr(self, "_npc_door_map", None) or {}),
             "soul_gate_pairs": self.randomizer.get_soul_gate_pairs(),
 
             # Seed header settings
@@ -1263,7 +1281,7 @@ class LaMulana2World(World):
                 "remove_icefire_treetop_statue", "random_cursed_chests", "cursed_chests",
                 "horizontal_entrances", "vertical_entrances", "gate_entrances",
                 "unique_transitions", "full_random_entrances", "prevent_area_loops",
-                "include_dlc_entrances",
+                "include_dlc_entrances", "npc_entrances",
                 "soul_gate_entrances", "include_nine_soul_gates", "random_soul_gate_value",
                 "random_soul_gate_value_pool",
                 "auto_scan", "auto_skulls", "greedy_charon", "persistent_inventory",
@@ -1327,6 +1345,20 @@ class LaMulana2World(World):
 
             for a, b in pairs:
                 spoiler_handle.write(f'  "{_exit_label(a)}": "{_exit_label(b)}"\n')
+            spoiler_handle.write("\n")
+
+        # ----------------------------------------------------------------------
+        # NPC doors (npc_entrances): one line per direction
+        # ----------------------------------------------------------------------
+        npc_map = getattr(self, "_npc_door_map", None) or {}
+        if npc_map:
+            from .npc_doors import token_label
+            spoiler_handle.write('NPC Doors ("from": "arrives at"):\n')
+            spoiler_handle.write('-' * 40 + '\n')
+            lines = sorted((token_label(self, a), token_label(self, b))
+                           for a, b in npc_map.items())
+            for a, b in lines:
+                spoiler_handle.write(f'  "{a}": "{b}"\n')
             spoiler_handle.write("\n")
 
         # ----------------------------------------------------------------------
@@ -1634,6 +1666,28 @@ class LaMulana2World(World):
                 to_exit=e_to.game_exit_id,
             ))
         self._er_pairs = applied_er
+
+        # ── NPC door map (npc_entrances) ──────────────────────────────
+        # Already one-way and already lists both directions of coupled pairs,
+        # so every entry is replayed as-is.
+        npc_map = slot_data.get("npc_door_map") or {}
+        if npc_map and getattr(self, "npc_room_regions", None):
+            from .npc_doors import resolve_entrance, ROOM_TOKEN_PREFIX
+            for src_tok, dst_tok in npc_map.items():
+                src = resolve_entrance(self, src_tok)
+                if src is None:
+                    continue
+                if dst_tok.startswith(ROOM_TOKEN_PREFIX):
+                    dst_region = self.npc_room_regions.get(
+                        dst_tok[len(ROOM_TOKEN_PREFIX):])
+                else:
+                    dst = resolve_entrance(self, dst_tok)
+                    dst_region = dst.parent_region if dst is not None else None
+                if dst_region is None:
+                    continue
+                src.disconnect()
+                src.connect(dst_region)
+            self._npc_door_map = dict(npc_map)
 
         # ── Soul gate pairs ───────────────────────────────────────────
         # Two distinct server behaviours, replayed differently:

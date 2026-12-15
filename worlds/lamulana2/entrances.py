@@ -2328,24 +2328,45 @@ def _apply_pairings(pairings: List[Tuple[LM2Entrance, LM2Entrance]],
         if not decoupled:
             e2.connect(e1.parent_region)
 
-def _build_pairing_records(world, pairings, decoupled: bool = False):
-    """Store pairing data on the world for seed writing and spoiler log."""
+def _build_pairing_records(world, pairings, decoupled: bool = False,
+                           room_pairs=None):
+    """Store pairing data on the world for seed writing and spoiler log.
+
+    npc_entrances: any pair touching an NPC door spot, and every entrance that
+    leads into an NPC room, goes to world._npc_door_map instead of _er_pairs
+    (door spots have no ExitID). So each shuffled source appears in exactly one
+    of the two: entrance_pairs for gate<->gate, npc_door_map for the rest.
+    """
+    from .npc_doors import is_npc_door, entrance_token, room_token
+    room_pairs = room_pairs or []
+
     # Name pairings: every direction that exists (spoiler lookup "where does X go?")
     world._er_name_pairings = []
     for e1, e2 in pairings:
         world._er_name_pairings.append((e1.name, e2.name))
         if not decoupled:
             world._er_name_pairings.append((e2.name, e1.name))
+    for e, room in room_pairs:
+        world._er_name_pairings.append((e.name, room.name))
 
     # Exit ID pairings. Coupled: ONE entry per pair, the client mirrors it.
     # Decoupled: one entry per shuffled exit, read one-way (slot_data
     # "decoupled_entrances" tells the client which).
     world._er_pairs = []
+    # NPC door map: explicit one-way entries, both directions listed when coupled.
+    world._npc_door_map = {}
     for e1, e2 in pairings:
+        if is_npc_door(e1) or is_npc_door(e2):
+            world._npc_door_map[entrance_token(e1)] = entrance_token(e2)
+            if not decoupled:
+                world._npc_door_map[entrance_token(e2)] = entrance_token(e1)
+            continue
         world._er_pairs.append(EntrancePair(
             from_exit=e1.game_exit_id,
             to_exit=e2.game_exit_id,
         ))
+    for e, room in room_pairs:
+        world._npc_door_map[entrance_token(e)] = room_token(room)
 
 
 # ── Decoupled (Insanity) assignment ───────────────────────────────────
@@ -2383,8 +2404,12 @@ def _generate_decoupled_assignments(
     world,
     starting_exit_ids: Optional[Set] = None,
     base_graph: Optional[Dict] = None,
+    dest_only: Optional[List[LM2Entrance]] = None,
 ) -> List[Tuple[LM2Entrance, LM2Entrance]]:
     """Insanity ER: a one-way assignment src -> dst over the mixed pool.
+
+    `dest_only` are entrances whose outgoing link is already decided (they lead
+    into an NPC room) but whose arrival point still needs a source.
 
     Every candidate is used exactly once as a source and exactly once as a
     destination (a permutation), so every arrival anchor is still reached by
@@ -2408,6 +2433,7 @@ def _generate_decoupled_assignments(
     Validation (omniscient sweep + starting cluster) is unchanged and is
     what actually accepts or rejects the layout.
     """
+    from .npc_doors import is_npc_door, npc_compatible
     starting_area = getattr(world, 'starting_area', None)
     _start_ids: Set = starting_exit_ids or set()
 
@@ -2417,7 +2443,7 @@ def _generate_decoupled_assignments(
     # rooms already reachable another way).
     srcs: List[LM2Entrance] = [e for e in candidates
                                if e.game_exit_id not in ARRIVAL_ONLY_EXITS]
-    dsts: List[LM2Entrance] = list(candidates)
+    dsts: List[LM2Entrance] = list(candidates) + list(dest_only or ())
     rng.shuffle(srcs)
     rng.shuffle(dsts)
     assignments: List[Tuple[LM2Entrance, LM2Entrance]] = []
@@ -2443,7 +2469,8 @@ def _generate_decoupled_assignments(
     reachable = _reachable()
 
     def _illegal(s: LM2Entrance, d: LM2Entrance) -> bool:
-        return d is s or _would_self_loop(s.game_exit_id, d.game_exit_id)
+        return (d is s or _would_self_loop(s.game_exit_id, d.game_exit_id)
+                or not npc_compatible(s, d))
 
     def _commit(s: LM2Entrance, d: LM2Entrance) -> None:
         nonlocal reachable
@@ -2538,10 +2565,22 @@ def _generate_decoupled_assignments(
         else:
             s = rng.choice(srcs)
             forced += 1
+        # NPC door spots rank last as arrivals (outside the "unreached area"
+        # tier): with npc_entrances there are ~90 more destinations than
+        # sources, and the surplus left unassigned should be door spots, which
+        # sit in hub areas with other ways in, not gates whose area may have
+        # no other arrival.
         d = _pick(dsts, [
             lambda e: (not _illegal(s, e)
                        and _exit_area(e) not in reachable
+                       and not _same_dungeon(s, e)
+                       and not is_npc_door(e)),
+            lambda e: (not _illegal(s, e)
+                       and _exit_area(e) not in reachable
                        and not _same_dungeon(s, e)),
+            lambda e: (not _illegal(s, e) and not _same_dungeon(s, e)
+                       and not is_npc_door(e)),
+            lambda e: not _illegal(s, e) and not is_npc_door(e),
             lambda e: not _illegal(s, e) and not _same_dungeon(s, e),
             lambda e: not _illegal(s, e),
         ])
@@ -2571,6 +2610,84 @@ def _generate_decoupled_assignments(
         _log(f"[ER-D] {forced} source(s) forced from unreachable areas "
              f"(validator may retry)")
     return assignments
+
+
+# ── NPC rooms (npc_entrances) ─────────────────────────────────────────
+
+def _assign_npc_rooms(world, candidates: List[LM2Entrance], rng: random.Random,
+                      mixed: bool, starting_exit_ids: Optional[Set] = None):
+    """Hand every NPC room to one room-capable entrance.
+
+    Rooms are one-sided dead ends, so they don't fit the pairing algorithms;
+    they are dealt out first and the leftover entrances are paired as usual.
+    Standard mode: only NPC door spots are eligible, and with as many rooms as
+    doors every door leads into a room. Mixed modes: gates are eligible too,
+    picked uniformly (user request: plain random, no weighting) -- except that
+    one starting-area entrance is held back when there is slack, so the start
+    never loses every press-up exit to a dead end.
+
+    Returns [(entrance, room_region)].
+    """
+    from .npc_doors import is_room_capable, is_npc_door, forced_vanilla_doors
+    # Pinned rooms (VoD start) keep their vanilla door, which is not in the
+    # candidates either.
+    pinned = set(forced_vanilla_doors(world).values())
+    rooms = [r for rid, r in getattr(world, "npc_room_regions", {}).items()
+             if rid not in pinned]
+    if not rooms:
+        return []
+    if mixed:
+        capable = [e for e in candidates if is_room_capable(e)]
+    else:
+        capable = [e for e in candidates if is_npc_door(e)]
+
+    held: Set[int] = set()
+    surplus = len(capable) - len(rooms)
+    if surplus > 0 and starting_exit_ids:
+        start_capable = [e for e in capable if e.game_exit_id in starting_exit_ids]
+        if start_capable:
+            held.add(id(rng.choice(start_capable)))
+
+    pool = [e for e in capable if id(e) not in held]
+    rng.shuffle(pool)
+    rng.shuffle(rooms)
+    if len(pool) < len(rooms):
+        # Can't happen with the shipped data (rooms == doors); never silently
+        # drop a room, its locations would vanish from the seed.
+        raise RuntimeError(f"[ER] npc_entrances: {len(rooms)} NPC rooms but only "
+                           f"{len(pool)} room-capable entrances")
+    return list(zip(pool[:len(rooms)], rooms))
+
+
+def _pair_leftover_npc_doors(pool: List[LM2Entrance], rng: random.Random):
+    """Coupled mixed modes: pair every door spot not given a room with a
+    compatible partner (npc_compatible: gate, door spot, walk-through door,
+    ladder or unique transition), removing both from `pool` (mutated in place).
+
+    Done before the reachability-first pass, which knows nothing about the
+    type restriction. Special-case exits (Cliff, Cavern/Altar, fL08Right) are
+    deliberately NOT shielded from this step (user request, 2026-12-09:
+    testing whether those old pool-size rules still matter). Prefers a partner from another dungeon. A door
+    with no legal partner stays in neither list and is restored to its own
+    room (the client's default for a door missing from npc_door_map).
+    """
+    from .npc_doors import is_npc_door, npc_compatible
+    doors = [e for e in pool if is_npc_door(e)]
+    rng.shuffle(doors)
+    pairs = []
+    for d in doors:
+        if d not in pool:
+            continue
+        pool.remove(d)
+        cands = [e for e in pool if npc_compatible(d, e)]
+        far = [e for e in cands if not _same_dungeon(d, e)]
+        partner = rng.choice(far or cands) if cands else None
+        if partner is None:
+            _log(f"[ER] npc_entrances: no gate left for {d.name}; leaving it vanilla")
+            continue
+        pool.remove(partner)
+        pairs.append((d, partner))
+    return pairs
 
 
 # ── Main entry point (called from __init__.connect_entrances) ─────────
@@ -2644,9 +2761,18 @@ def custom_structural_er(world) -> None:
     # Separate-pool mode: parity is handled per pool inside each
     # pairing function; unpaired exits are restored to vanilla below.
     # Decoupled assignments need no even count.
-    if full_random and not decoupled and len(candidates) % 2 != 0:
+    # NPC door spots are never the one dropped: a door left "vanilla" would
+    # double up on a room some other entrance already owns. Shuffled rooms ==
+    # shuffled door spots, so after the room deal exactly the NON-door
+    # candidates are left to pair -- parity is judged on those. (Counting the
+    # door spots too only worked while there happened to be an even number.)
+    from .npc_doors import is_npc_door
+    npc_on = bool(getattr(world, "npc_room_regions", None))
+    to_pair = [e for e in candidates if not is_npc_door(e)]
+    if full_random and not decoupled and len(to_pair) % 2 != 0:
         inacc = [e for e in candidates if e.game_exit_id in INACCESSIBLE_EXITS]
-        dropped = inacc[-1] if inacc else candidates[-1]
+        droppable = [e for e in candidates if not is_npc_door(e)]
+        dropped = inacc[-1] if inacc else droppable[-1]
         candidates.remove(dropped)
         _log(f"[ER] Odd exit count, leaving '{dropped.name}' in vanilla")
 
@@ -2692,9 +2818,13 @@ def custom_structural_er(world) -> None:
         for e in candidates:
             _disconnect_exit(e)
 
-    def _restore_unpaired(pairings):
-        """Reconnect any candidate not in a pairing to its vanilla target."""
-        paired_ids = set()
+    def _restore_unpaired(pairings, room_pairs=()):
+        """Reconnect any candidate not in a pairing to its vanilla target.
+
+        An NPC door spot that ends up unpaired goes back to its own room, which
+        is also what the client does for a door missing from npc_door_map.
+        """
+        paired_ids = {id(e) for e, _ in room_pairs}
         for e1, e2 in pairings:
             # Decoupled: only the SOURCE got an outgoing link from this pair.
             paired_ids.add(id(e1))
@@ -2711,6 +2841,7 @@ def custom_structural_er(world) -> None:
             _log(f"[ER] Restored {restored} unpaired exit(s) to vanilla")
 
     last_pairings = None
+    last_room_pairs: list = []
     last_unreachable: List[str] = []
     last_cluster_msg: str = ""
     # Best (fewest-unreachable) viable partition seen, for the minimal
@@ -2752,27 +2883,47 @@ def custom_structural_er(world) -> None:
         # be reachable from start); separate-pool mode dispatches per
         # exit type.  _generate_pairings_reachable_first falls back to
         # the legacy _generate_pairings when starting_area is None.
+        # NPC rooms first: they are one-sided, so the entrances that get one
+        # drop out of the pairing pool (in Insanity their arrival point still
+        # needs a source, hence dest_only).
+        room_pairs = (_assign_npc_rooms(world, candidates, rng, full_random,
+                                        starting_exit_ids)
+                      if npc_on else [])
+        consumed = {id(e) for e, _ in room_pairs}
+        pool = [e for e in candidates if id(e) not in consumed]
+        if not full_random:
+            # Standard: door spots only ever shuffle among themselves.
+            pool = [e for e in pool if not is_npc_door(e)]
+
         if decoupled:
             pairings = _generate_decoupled_assignments(
-                candidates, rng, world, starting_exit_ids,
-                base_graph=base_graph)
+                pool, rng, world, starting_exit_ids,
+                base_graph=base_graph,
+                dest_only=[e for e in candidates if id(e) in consumed])
         elif full_random:
-            pairings = _generate_pairings_reachable_first(
-                candidates, rng, world, starting_exit_ids,
+            # Leftover door spots pair with npc_compatible partners first
+            # (the reachable-first pass knows nothing about the type
+            # restriction); the rest mixes as usual.
+            npc_pairs = _pair_leftover_npc_doors(pool, rng) if npc_on else []
+            pairings = npc_pairs + _generate_pairings_reachable_first(
+                pool, rng, world, starting_exit_ids,
                 base_uf=base_uf)
         else:
-            pairings = _generate_separate_pairings(candidates, rng, world)
+            pairings = _generate_separate_pairings(pool, rng, world)
 
         _apply_pairings(pairings, decoupled)
+        for e, room in room_pairs:
+            e.connect(room)
 
         # In separate-pool mode, some exits may be unpaired (odd counts
         # or unmatched bipartite pools).  Restore those to vanilla so
         # they don't leave holes in the region graph.  Decoupled leaves the
         # arrival-only exits (and any unclosable tail) without a source link.
-        if not full_random or decoupled:
-            _restore_unpaired(pairings)
+        if not full_random or decoupled or room_pairs:
+            _restore_unpaired(pairings, room_pairs)
 
         last_pairings = pairings
+        last_room_pairs = room_pairs
 
         # ── Validation 1: omniscient reachability ─────────────────────
         # With ALL items + events, can every region be reached?
@@ -2843,6 +2994,19 @@ def custom_structural_er(world) -> None:
             if loc.name not in unreachable_set:
                 reachable_placeable += 1
 
+        # Event locations (logic flags: bosses, puzzles, Talked to Xelpud) are
+        # always required by AP's accessibility check, whatever the setting, so
+        # a partition that strands one is a guaranteed FillError later. Seen
+        # with npc_entrances + DLC entrances: rooms eat the Tower/Bailey level
+        # gates and cut off the fish bosses.
+        stranded_events = [loc.name for loc in world.multiworld.get_locations(world.player)
+                           if loc.address is None and loc.name in unreachable_set]
+        if stranded_events:
+            if attempt < 5 or attempt % 25 == 0:
+                _log(f"[ER] Attempt {attempt + 1}: partition strands event(s) "
+                     f"{stranded_events[:3]}, retrying...")
+            continue
+
         headroom = max(_MINIMAL_PREFILL_HEADROOM_MIN,
                        int(progression_count * _MINIMAL_PREFILL_HEADROOM_FRACTION))
         dead_cap = max(_MINIMAL_MIN_TOLERANCE,
@@ -2865,7 +3029,8 @@ def custom_structural_er(world) -> None:
 
         # Viable partition — remember the best (fewest unreachable) seen.
         if best_tolerable is None or len(unreachable) < best_tolerable[0]:
-            best_tolerable = (len(unreachable), list(pairings), list(unreachable))
+            best_tolerable = (len(unreachable), list(pairings), list(unreachable),
+                              list(room_pairs))
 
         # A genuinely minor partition is accepted immediately to bound
         # runtime; larger viable ones keep searching for something better.
@@ -2898,9 +3063,12 @@ def custom_structural_er(world) -> None:
         if best_tolerable is not None:
             _disconnect_all()
             _apply_pairings(best_tolerable[1], decoupled)
-            if not full_random or decoupled:
-                _restore_unpaired(best_tolerable[1])
+            for e, room in best_tolerable[3]:
+                e.connect(room)
+            if not full_random or decoupled or best_tolerable[3]:
+                _restore_unpaired(best_tolerable[1], best_tolerable[3])
             last_pairings = best_tolerable[1]
+            last_room_pairs = best_tolerable[3]
             last_unreachable = best_tolerable[2]
             _log(f"[ER] No fully-connected layout in {MAX_ATTEMPTS} attempts; "
                   f"accepting best remembered partition of "
@@ -2913,7 +3081,7 @@ def custom_structural_er(world) -> None:
             )
 
     # ── Build pairing records for seed file & spoiler log ────────────
-    _build_pairing_records(world, last_pairings, decoupled)
+    _build_pairing_records(world, last_pairings, decoupled, last_room_pairs)
 
     # Store the set of locations that were already unreachable after structural ER.
     # Soul gate validation will use this to avoid rejecting configurations that
