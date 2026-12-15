@@ -62,11 +62,15 @@ _STARTING_AREA_MAP: Dict[int, AreaID] = {
     StartingArea.option_icefire_treetop: AreaID.ITLeft,
     StartingArea.option_divine_fortress: AreaID.DFMain,
     StartingArea.option_shrine_of_the_frost_giants: AreaID.SotFGGrail,
+    StartingArea.option_gate_of_the_dead: AreaID.GotD,
     StartingArea.option_takamagahara_shrine: AreaID.TSLeft,
+    StartingArea.option_heavens_labyrinth: AreaID.HL,
     StartingArea.option_valhalla: AreaID.ValhallaMain,
     StartingArea.option_dark_star_lords_mausoleum: AreaID.DSLMMain,
     StartingArea.option_ancient_chaos: AreaID.ACTablet,
     StartingArea.option_hall_of_malice: AreaID.HoMTop,
+    StartingArea.option_eternal_prison_gloom: AreaID.EPG,
+    StartingArea.option_eternal_prison_doom: AreaID.EPDHel,  # EPD grail (f15RHoly)
 }
 
 # Annwfn and Immortal Battlefield don't have any escape without ER and original shops.
@@ -86,7 +90,9 @@ _STARTING_AREA_PREREQS: Dict[int, Tuple[str, ...]] = {
     StartingArea.option_icefire_treetop: ("vertical_entrances",),
     StartingArea.option_divine_fortress: ("gate_entrances",),
     StartingArea.option_shrine_of_the_frost_giants: ("gate_entrances",),
+    StartingArea.option_gate_of_the_dead: ("gate_entrances",),
     StartingArea.option_takamagahara_shrine: ("gate_entrances",),
+    StartingArea.option_heavens_labyrinth: ("gate_entrances",),
     StartingArea.option_valhalla: ("gate_entrances",),
     StartingArea.option_dark_star_lords_mausoleum: ("gate_entrances",),
     StartingArea.option_ancient_chaos: ("gate_entrances",),

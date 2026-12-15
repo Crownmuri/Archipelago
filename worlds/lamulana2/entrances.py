@@ -165,8 +165,8 @@ _VIRTUAL_DEAD_END_START_PAIRS: frozenset = frozenset({
     frozenset({ExitID.f06GateP0, ExitID.f05GateP1}),  # SotFG <-> DF
     frozenset({ExitID.f06GateP0, ExitID.f07GateP0}),  # SotFG <-> GotD Wedjat
     frozenset({ExitID.f06GateP0, ExitID.f09GateP0}),  # SotFG <-> Heaven's Labyrinth
+    frozenset({ExitID.f09GateP0, ExitID.f07GateP0}),  # HL <-> GotD Wedjat
 })
-
 # Allowed only when the starting cluster has room to hold the escape. 
 # The value is how many free starting slots the escape needs, sized off what it
 # actually costs to place:
@@ -187,7 +187,22 @@ _SOFT_DEAD_END_START_PAIRS: Dict[frozenset, int] = {
     frozenset({ExitID.f13GateP0, ExitID.f09GateP0}): 2,   # HoM   <-> Heaven's Lab
     frozenset({ExitID.f05GateP1, ExitID.f08GateP0}): 8,  # DF     <-> TS Bottom
     frozenset({ExitID.f06GateP0, ExitID.f08GateP0}): 8,  # SotFG  <-> TS Bottom
-    
+    # Annwfn Poison: on to Annwfn Right (Rolling Shuriken / Claydoll Suit /
+    # Lamp of Time / 3 orbs + Gale Fibula), then Ixtab for Annwfn Main.
+    # Cheapest is Claydoll Suit + an orb; 4 leaves the fill some slack.
+    # Starts with other exits clear 4 free slots anyway, so listing every
+    # starting gate only bites the one-gate starts.
+    **{frozenset({start_gate, ExitID.f02GateYA}): 4 for start_gate in (
+        ExitID.f05GateP1,   # DF
+        ExitID.f06GateP0,   # SotFG
+        ExitID.f07GateP0,   # GotD Wedjat
+        ExitID.f08GateP0,   # TS Bottom
+        ExitID.f09GateP0,   # Heaven's Lab
+        ExitID.f10GateP0,   # Valhalla
+        ExitID.f11GateP0,   # DSLM
+        ExitID.f12GateP0,   # AC
+        ExitID.f13GateP0,   # HoM
+    )},
 }
 
 # Low chance of escape if vertical_entrances off with IT Entrance starting pair.
@@ -1554,7 +1569,9 @@ def _pair_gates_pool(
         ExitID.f04GateYB,   # IT
         ExitID.f05GateP1,   # DF
         ExitID.f06GateP0,   # SotFG
+        ExitID.f07GateP0,   # GotD Wedjat (open from the start: Start(GotD))
         ExitID.f08GateP0,   # TS (lives in TSBottom sub-region)
+        ExitID.f09GateP0,   # HL Four Pillars (open from the start: Start(HL))
         ExitID.f10GateP0,   # Valhalla
         ExitID.f11GateP0,   # DSLM
         ExitID.f12GateP0,   # AC

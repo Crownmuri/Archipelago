@@ -3935,7 +3935,7 @@
                 "ID": "f07GateP0",
                 "ConnectionType": "Gate",
                 "ConnectingAreaID": "DSLMMain",
-                "Logic": "PuzzleFinished(White Pedestals)"
+                "Logic": "PuzzleFinished(White Pedestals) or Start(GotD)"
             },
             {
                 "ConnectionType": "Internal",
@@ -4395,7 +4395,7 @@
                 "ID": "f09GateP0",
                 "ConnectionType": "Gate",
                 "ConnectingAreaID": "HoMTop",
-                "Logic": "(Has(Feather) or Has(Grapple Claw)) and IsDead(Griffin) and IsDead(Arachne) and IsDead(Scylla)"
+                "Logic": "((Has(Feather) or Has(Grapple Claw)) and IsDead(Griffin) and IsDead(Arachne) and IsDead(Scylla)) or Start(HL)"
             }
         ]
     },
@@ -4567,6 +4567,11 @@
                 "ConnectionType": "Internal",
                 "ConnectingAreaID": "HLSpun",
                 "Logic": "CanChant(Heaven)"
+            },
+            {
+                "ConnectionType": "Internal",
+                "ConnectingAreaID": "HLGate",
+                "Logic": "Start(HL)"
             },
             {
                 "ConnectionType": "Internal",
@@ -6539,31 +6544,31 @@
                 "Name": "[EPD C-1] Sixth Hell Gate Exit Item Pot",
                 "ID": "field15C0",
                 "LocationType": "Pot",
-                "Logic": "True"
+                "Logic": "(Has(Feather) and Has(Grapple Claw) and Has(Glove)) or (HorizontalAttack and Has(Death Sigil) and (Has(Feather) or ((Has(Hand Scanner) or Setting(AutoScan)) and Has(Future Development Company) and CanWarp))) or (Start(EPDHel) and HorizontalAttack)"
             },
             {
                 "Name": "[EPD C-1] Sixth Hell Gate Exit Coin Pot",
                 "ID": "field15C0g",
                 "LocationType": "Pot",
-                "Logic": "True"
+                "Logic": "(Has(Feather) and Has(Grapple Claw) and Has(Glove)) or (HorizontalAttack and Has(Death Sigil) and (Has(Feather) or ((Has(Hand Scanner) or Setting(AutoScan)) and Has(Future Development Company) and CanWarp))) or (Start(EPDHel) and HorizontalAttack)"
             },
             {
                 "Name": "[EPD C-2] Seventh Hell Gate Approach Coin Pot",
                 "ID": "field15B1g",
                 "LocationType": "Pot",
-                "Logic": "(OrbCount(3) or Has(Ice Cloak) or Has(Claydoll Suit)) and HorizontalAttack"
+                "Logic": "(Start(EPDHel) or OrbCount(3) or Has(Ice Cloak) or Has(Claydoll Suit)) and HorizontalAttack"
             },
             {
                 "Name": "[EPD C-2] Seventh Hell Gate Approach Item Pot",
                 "ID": "field15B1",
                 "LocationType": "Pot",
-                "Logic": "(OrbCount(3) or Has(Ice Cloak) or Has(Claydoll Suit))"
+                "Logic": "(OrbCount(3) or Has(Ice Cloak) or Has(Claydoll Suit)) or (Start(EPDHel) and HorizontalAttack)"
             },
             {
                 "Name": "[EPD A-3] Glossary in Hel's Preview Area (Scan)",
                 "ID": "Guardian08",
                 "LocationType": "Glossary",
-                "Logic": "(OrbCount(3) or Has(Ice Cloak) or Has(Claydoll Suit)) and Has(Hand Scanner) and Has(Feather) and HorizontalAttack"
+                "Logic": "((OrbCount(3) or Has(Ice Cloak) or Has(Claydoll Suit)) and Has(Hand Scanner) and HorizontalAttack) or (Start(EPDHel) and Has(Hand Scanner))"
             }
         ],
         "Exits": [
@@ -6571,6 +6576,26 @@
                 "ConnectionType": "Internal",
                 "ConnectingAreaID": "EPDHel",
                 "Logic": "((IsDead(Vidofnir) and GuardianKills(5)) or Setting(Random Soul Gates)) and IsDead(Hraesvelgr) and PuzzleFinished(Garm Statue Puzzle) and CanUse(Bomb) and Has(Holy Grail) and Has(Grapple Claw) and Has(Gale Fibula) and Has(Claydoll Suit) and Has(Glove) and Has(Anchor) and Has(Feather) and (Has(Hand Scanner) or Setting(AutoScan))"
+            },
+            {
+                "ConnectionType": "PrisonExit",
+                "ConnectingAreaID": "DFTop",
+                "Logic": "(OrbCount(3) or Has(Ice Cloak) or Has(Claydoll Suit)) or (Start(EPDHel) and HorizontalAttack)"
+            },
+            {
+                "ConnectionType": "PrisonExit",
+                "ConnectingAreaID": "VoD",
+                "Logic": "(OrbCount(3) or Has(Ice Cloak) or Has(Claydoll Suit)) or (Start(EPDHel) and HorizontalAttack)"
+            },
+            {
+                "ConnectionType": "PrisonExit",
+                "ConnectingAreaID": "ITRight",
+                "Logic": "(OrbCount(3) or Has(Ice Cloak) or Has(Claydoll Suit)) or (Start(EPDHel) and HorizontalAttack)"
+            },
+            {
+                "ConnectionType": "PrisonExit",
+                "ConnectingAreaID": "TSBottom",
+                "Logic": "(OrbCount(3) or Has(Ice Cloak) or Has(Claydoll Suit)) or (Start(EPDHel) and HorizontalAttack)"
             }
         ]
     },
@@ -6604,7 +6629,18 @@
                 "Logic": "IsDead(Hel) and Has(Progressive Beherit)"
             }
         ],
-        "Exits": []
+        "Exits": [
+            {
+                "ConnectionType": "Internal",
+                "ConnectingAreaID": "EPDTop",
+                "Logic": "True"
+            },
+            {
+                "ConnectionType": "PrisonExit",
+                "ConnectingAreaID": "VoD",
+                "Logic": "True"
+            }
+        ]
     },
     {
         "ID": "EPG",

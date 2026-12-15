@@ -37,8 +37,11 @@ class StartingArea(Choice):
 
     Requires non-original shops: annwfn, immortal_battlefield.
     Requires vertical_entrances: icefire_treetop.
-    Requires gate_entrances: divine_fortress, shrine_of_the_frost_giants, takamagahara_shrine,
-    valhalla, dark_star_lords_mausoleum, ancient_chaos, hall_of_malice."""
+    Requires gate_entrances: divine_fortress, shrine_of_the_frost_giants, gate_of_the_dead,
+    takamagahara_shrine, heavens_labyrinth, valhalla, dark_star_lords_mausoleum,
+    ancient_chaos, hall_of_malice.
+    
+    Some starts force an open path to a gate with no requirements to assure generation."""
     display_name = "Starting Area"
     option_village_of_departure = 0
     option_roots_of_yggdrasil = 1
@@ -47,11 +50,15 @@ class StartingArea(Choice):
     option_icefire_treetop = 4
     option_divine_fortress = 5
     option_shrine_of_the_frost_giants = 6
-    option_takamagahara_shrine = 7
-    option_valhalla = 8
-    option_dark_star_lords_mausoleum = 9
-    option_ancient_chaos = 10
-    option_hall_of_malice = 11
+    option_gate_of_the_dead = 7
+    option_takamagahara_shrine = 8
+    option_heavens_labyrinth = 9
+    option_valhalla = 10
+    option_dark_star_lords_mausoleum = 11
+    option_ancient_chaos = 12
+    option_hall_of_malice = 13
+    option_eternal_prison_gloom = 14
+    option_eternal_prison_doom = 15
     default = 0
 
 class StartingWeapon(Choice):
