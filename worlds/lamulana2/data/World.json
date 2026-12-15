@@ -3126,167 +3126,167 @@
     {
         "ID": "SotFGMain",
         "Name": "Shrine of the Frost Giants Main",
-        "Locations": [
-            {
-                "Name": "Map Chest SotFG",
-                "LocationType": "Chest",
-                "Logic": "Has(Origin Sigil) or Glitch(Costume Clip) or HorizontalAttack"
-            },
-            {
-                "Name": "Pochette Key Chest",
-                "LocationType": "Chest",
-                "Logic": "IsDead(Badhbh Cath) and Has(Life Sigil) and Has(Grapple Claw) and (HorizontalAttack or (CanUse(Flare Gun) and (CanWarp or Has(Feather))))"
-            },
-            {
-                "Name": "Weapon Fairy",
-                "LocationType": "Fairy",
-                "Logic": "Has(Fairy Guild Pass) and Has(Freya's Pendant) and CanReach(Annwfn Right)",
-                "Item": {
-                    "Name": "Weapon Fairy",
-                    "IsRequired": true
-                }
-            },
-            {
-                "Name": "Badhbh Cath",
-                "LocationType": "Miniboss",
-                "Logic": "((Has(Leather Whip) or Has(Knife) or Has(Rapier) or CanUse(Earth Spear) or CanUse(Chakram)) and OrbCount(1)) or (Has(Chain Whip) or Has(Axe) or Has(Katana) or CanUse(Pistol) or CanUse(Bomb) or CanUse(Flare Gun))",
-                "HardLogic": "True",
-                "Item": {
-                    "Name": "Badhbh Cath",
-                    "IsRequired": true
-                }
-            },
-            {
-                "Name": "Fenrir",
-                "LocationType": "Miniboss",
-                "Logic": "PuzzleFinished(Bergelmir) and Has(Flame Torc) and Has(Silver Shield) and OrbCount(7) and (Has(Flail Whip) or Has(Axe) or Has(Katana))",
-                "HardLogic": "PuzzleFinished(Bergelmir) and MeleeAttack and Has(Flame Torc)",
-                "Item": {
-                    "Name": "Fenrir",
-                    "IsRequired": true
-                }
-            },
-            {
-                "Name": "[SFG C-3] Mantra Mural Exit Item Pot",
-                "ID": "field06C2",
-                "LocationType": "Pot",
-                "Logic": "HorizontalAttack"
-            },
-            {
-                "Name": "[SFG C-4] Weapon Fairy - Upper Coin Pot",
-                "ID": "field06C3g",
-                "LocationType": "Pot",
-                "Logic": "True"
-            },
-            {
-                "Name": "[SFG C-4] Weapon Fairy - Lower Weight Pot",
-                "ID": "field06C3",
-                "LocationType": "Pot",
-                "Logic": "Has(Knife) or Has(Katana) or Has(Rapier) or Has(Axe) or CanUse(Rolling Shuriken) or CanUse(Earth Spear) or CanUse(Caltrops) or CanUse(Chakram) or CanUse(Bomb) or (Has(Leather Whip) and (Has(Vajra) or Has(Spaulder) or Has(Feather))) or (Has(Feather) and CanUse(Flare Gun))"
-            },
-            {
-                "Name": "[SFG D-5] Titanomachy Monument Item Pot",
-                "ID": "field06D4",
-                "LocationType": "Pot",
-                "Logic": "Has(Origin Sigil) or Glitch(Costume Clip) or HorizontalAttack"
-            },
-            {
-                "Name": "[SFG E-3] Golden Altar Coin Pot",
-                "ID": "field06E2",
-                "LocationType": "Pot",
-                "Logic": "Has(Grapple Claw)"
-            },
-            {
-                "Name": "[SFG E-4] Path of Snow Coin Pot",
-                "ID": "field06E3g",
-                "LocationType": "Pot",
-                "Logic": "HorizontalAttack"
-            },
-            {
-                "Name": "[SFG E-4] Path of Snow Weight Pot",
-                "ID": "field06E3",
-                "LocationType": "Pot",
-                "Logic": "True"
-            },
-            {
-                "Name": "[SFG E-5] Footprint Coin Pot",
-                "ID": "field06E4g",
-                "LocationType": "Pot",
-                "Logic": "True"
-            },
-            {
-                "Name": "[SFG E-5] Footprint Weight Pot",
-                "ID": "field06E4",
-                "LocationType": "Pot",
-                "Logic": "HorizontalAttack"
-            },
-            {
-                "Name": "[SFG] Enemy Glossary (Yeti)",
-                "ID": "enemyF06-1",
-                "LocationType": "Glossary",
-                "Logic": "@EnemyGlossary"
-            },
-            {
-                "Name": "[SFG] Enemy Glossary (Huallepen)",
-                "ID": "enemyF06-2",
-                "LocationType": "Glossary",
-                "Logic": "@EnemyGlossary"
-            },
-            {
-                "Name": "[SFG] Enemy Glossary (Ungur)",
-                "ID": "enemyF06-3",
-                "LocationType": "Glossary",
-                "Logic": "@EnemyGlossary"
-            },
-            {
-                "Name": "[SFG] Enemy Glossary (Zorya)",
-                "ID": "enemyF06-4",
-                "LocationType": "Glossary",
-                "Logic": "@EnemyGlossary"
-            },
-            {
-                "Name": "[SFG] Enemy Glossary (Baba Yaga)",
-                "ID": "enemyF06-5",
-                "LocationType": "Glossary",
-                "Logic": "@EnemyGlossary"
-            },
-            {
-                "Name": "[SFG E-4] Glossary in the Path of Snow",
-                "ID": "enemyC4",
-                "LocationType": "Glossary",
-                "Logic": "True"
-            },
-            {
-                "Name": "[SFG D-5] Glossary in the Checkered Pillar",
-                "ID": "enemyC6",
-                "LocationType": "Glossary",
-                "Logic": "True"
-            },
-            {
-                "Name": "[SFG D-4] Glossary in Between the Elevators",
-                "ID": "field06RG1",
-                "LocationType": "Glossary",
-                "Logic": "True"
-            },
-            {
-                "Name": "[SFG E-4] NPC Glossary (Gerd)",
-                "ID": "talk27",
-                "LocationType": "Glossary",
-                "Logic": "True"
-            },
-            {
-                "Name": "[SFG D-5] NPC Glossary (Thrymr)",
-                "ID": "talk28",
-                "LocationType": "Glossary",
-                "Logic": "Has(Birth Sigil)"
-            },
-            {
-                "Name": "[SFG C-4] NPC Glossary (Fairy Guild General)",
-                "ID": "talk31",
-                "LocationType": "Glossary",
-                "Logic": "True"
-            }
-        ],
+      "Locations": [
+        {
+          "Name": "Map Chest SotFG",
+          "LocationType": "Chest",
+          "Logic": "Has(Origin Sigil) or Glitch(Costume Clip) or HorizontalAttack"
+        },
+        {
+          "Name": "Pochette Key Chest",
+          "LocationType": "Chest",
+          "Logic": "IsDead(Badhbh Cath) and Has(Life Sigil) and Has(Grapple Claw) and (HorizontalAttack or (CanUse(Flare Gun) and (CanWarp or Has(Feather))))"
+        },
+        {
+          "Name": "Weapon Fairy",
+          "LocationType": "Fairy",
+          "Logic": "Has(Fairy Guild Pass) and Has(Freya's Pendant) and CanReach(Annwfn Main)",
+          "Item": {
+            "Name": "Weapon Fairy",
+            "IsRequired": true
+          }
+        },
+        {
+          "Name": "Badhbh Cath",
+          "LocationType": "Miniboss",
+          "Logic": "((Has(Leather Whip) or Has(Knife) or Has(Rapier) or CanUse(Earth Spear) or CanUse(Chakram)) and OrbCount(1)) or (Has(Chain Whip) or Has(Axe) or Has(Katana) or CanUse(Pistol) or CanUse(Bomb) or CanUse(Flare Gun))",
+          "HardLogic": "True",
+          "Item": {
+            "Name": "Badhbh Cath",
+            "IsRequired": true
+          }
+        },
+        {
+          "Name": "Fenrir",
+          "LocationType": "Miniboss",
+          "Logic": "PuzzleFinished(Bergelmir) and Has(Flame Torc) and Has(Silver Shield) and OrbCount(7) and (Has(Flail Whip) or Has(Axe) or Has(Katana))",
+          "HardLogic": "PuzzleFinished(Bergelmir) and MeleeAttack and Has(Flame Torc)",
+          "Item": {
+            "Name": "Fenrir",
+            "IsRequired": true
+          }
+        },
+        {
+          "Name": "[SFG C-3] Mantra Mural Exit Item Pot",
+          "ID": "field06C2",
+          "LocationType": "Pot",
+          "Logic": "HorizontalAttack"
+        },
+        {
+          "Name": "[SFG C-4] Weapon Fairy - Upper Coin Pot",
+          "ID": "field06C3g",
+          "LocationType": "Pot",
+          "Logic": "True"
+        },
+        {
+          "Name": "[SFG C-4] Weapon Fairy - Lower Weight Pot",
+          "ID": "field06C3",
+          "LocationType": "Pot",
+          "Logic": "Has(Knife) or Has(Katana) or Has(Rapier) or Has(Axe) or CanUse(Rolling Shuriken) or CanUse(Earth Spear) or CanUse(Caltrops) or CanUse(Chakram) or CanUse(Bomb) or (Has(Leather Whip) and (Has(Vajra) or Has(Spaulder) or Has(Feather))) or (Has(Feather) and CanUse(Flare Gun))"
+        },
+        {
+          "Name": "[SFG D-5] Titanomachy Monument Item Pot",
+          "ID": "field06D4",
+          "LocationType": "Pot",
+          "Logic": "Has(Origin Sigil) or Glitch(Costume Clip) or HorizontalAttack"
+        },
+        {
+          "Name": "[SFG E-3] Golden Altar Coin Pot",
+          "ID": "field06E2",
+          "LocationType": "Pot",
+          "Logic": "Has(Grapple Claw)"
+        },
+        {
+          "Name": "[SFG E-4] Path of Snow Coin Pot",
+          "ID": "field06E3g",
+          "LocationType": "Pot",
+          "Logic": "HorizontalAttack"
+        },
+        {
+          "Name": "[SFG E-4] Path of Snow Weight Pot",
+          "ID": "field06E3",
+          "LocationType": "Pot",
+          "Logic": "True"
+        },
+        {
+          "Name": "[SFG E-5] Footprint Coin Pot",
+          "ID": "field06E4g",
+          "LocationType": "Pot",
+          "Logic": "True"
+        },
+        {
+          "Name": "[SFG E-5] Footprint Weight Pot",
+          "ID": "field06E4",
+          "LocationType": "Pot",
+          "Logic": "HorizontalAttack"
+        },
+        {
+          "Name": "[SFG] Enemy Glossary (Yeti)",
+          "ID": "enemyF06-1",
+          "LocationType": "Glossary",
+          "Logic": "@EnemyGlossary"
+        },
+        {
+          "Name": "[SFG] Enemy Glossary (Huallepen)",
+          "ID": "enemyF06-2",
+          "LocationType": "Glossary",
+          "Logic": "@EnemyGlossary"
+        },
+        {
+          "Name": "[SFG] Enemy Glossary (Ungur)",
+          "ID": "enemyF06-3",
+          "LocationType": "Glossary",
+          "Logic": "@EnemyGlossary"
+        },
+        {
+          "Name": "[SFG] Enemy Glossary (Zorya)",
+          "ID": "enemyF06-4",
+          "LocationType": "Glossary",
+          "Logic": "@EnemyGlossary"
+        },
+        {
+          "Name": "[SFG] Enemy Glossary (Baba Yaga)",
+          "ID": "enemyF06-5",
+          "LocationType": "Glossary",
+          "Logic": "@EnemyGlossary"
+        },
+        {
+          "Name": "[SFG E-4] Glossary in the Path of Snow",
+          "ID": "enemyC4",
+          "LocationType": "Glossary",
+          "Logic": "True"
+        },
+        {
+          "Name": "[SFG D-5] Glossary in the Checkered Pillar",
+          "ID": "enemyC6",
+          "LocationType": "Glossary",
+          "Logic": "True"
+        },
+        {
+          "Name": "[SFG D-4] Glossary in Between the Elevators",
+          "ID": "field06RG1",
+          "LocationType": "Glossary",
+          "Logic": "True"
+        },
+        {
+          "Name": "[SFG E-4] NPC Glossary (Gerd)",
+          "ID": "talk27",
+          "LocationType": "Glossary",
+          "Logic": "True"
+        },
+        {
+          "Name": "[SFG D-5] NPC Glossary (Thrymr)",
+          "ID": "talk28",
+          "LocationType": "Glossary",
+          "Logic": "Has(Birth Sigil)"
+        },
+        {
+          "Name": "[SFG C-4] NPC Glossary (Fairy Guild General)",
+          "ID": "talk31",
+          "LocationType": "Glossary",
+          "Logic": "True"
+        }
+      ],
         "Exits": [
             {
                 "Name": "Shrine of the Frost Giants Main Soul Gate (E-4)",
@@ -5145,8 +5145,7 @@
             {
                 "Name": "Money Fairy",
                 "LocationType": "Fairy",
-                "Logic": "Has(Fairy Guild Pass) and Has(Freya's Pendant) and CanReach(Annwfn Main) and (CanUse(Shuriken) or CanUse(Rolling Shuriken) or CanUse(Earth Spear) or CanUse(Chakram) or CanUse(Bomb) or CanUse(Pistol)) and (Has(Gale Fibula) or CanStopTime)",
-                "TrickyLogic": "Has(Fairy Guild Pass) and Has(Freya's Pendant) and CanReach(Annwfn Main) and HorizontalAttack",
+                "Logic": "Has(Fairy Guild Pass) and Has(Freya's Pendant) and CanReach(Annwfn Main) and HorizontalAttack",
                 "Item": {
                     "Name": "Money Fairy",
                     "IsRequired": true
@@ -5355,8 +5354,7 @@
                 "Name": "[DSLM B-6] NPC Glossary (Fairy Guild Lieutenant)",
                 "ID": "talk59",
                 "LocationType": "Glossary",
-                "Logic": "(CanUse(Shuriken) or CanUse(Rolling Shuriken) or CanUse(Earth Spear) or CanUse(Chakram) or CanUse(Bomb) or CanUse(Pistol)) and (Has(Gale Fibula) or CanStopTime)",
-                "TrickyLogic": "HorizontalAttack"
+                "Logic": "HorizontalAttack"
             },
             {
                 "Name": "[DSLM] Enemy Glossary (Soul)",
@@ -6641,7 +6639,7 @@
             {
                 "Name": "Key Fairy",
                 "LocationType": "Fairy",
-                "Logic": "Has(Fairy Guild Pass) and Has(Freya's Pendant) and CanReach(Annwfn Right)",
+                "Logic": "Has(Fairy Guild Pass) and Has(Freya's Pendant) and CanReach(Annwfn Main)",
                 "Item": {
                     "Name": "Key Fairy",
                     "IsRequired": true
