@@ -2672,7 +2672,7 @@
                 "Name": "[IT F-1] Backside Grail Hidden Coin Pot #1",
                 "ID": "field04F0g",
                 "LocationType": "Pot",
-                "Logic": "(Has(Feather) and HorizontalAttack) or CanUse(Shuriken) or CanUse(Rolling Shuriken) or CanUse(Earth Spear) or CanUse(Chakram) or CanUse(Pistol) or (CanUse(Flare Gun) and (Has(Anchor) or Has(Fish Suit)))"
+                "Logic": "(Has(Feather) and HorizontalAttack) or CanUse(Shuriken) or CanUse(Rolling Shuriken) or CanUse(Earth Spear) or CanUse(Chakram) or CanUse(Pistol) or (CanUse(Flare Gun) and (Has(Anchor) or Has(Fish Suit))) or Has(Claydoll Suit)"
             },
             {
                 "Name": "[IT F-3] Iceside Elevator Item Pot",
@@ -2684,13 +2684,13 @@
                 "Name": "[IT G-1] Backside Grail Hidden Item Pot",
                 "ID": "field04G0",
                 "LocationType": "Pot",
-                "Logic": "(Has(Feather) and HorizontalAttack) or CanUse(Shuriken) or CanUse(Rolling Shuriken) or CanUse(Earth Spear) or CanUse(Chakram) or CanUse(Pistol) or (CanUse(Flare Gun) and OrbCount(1) and (Has(Anchor) or Has(Fish Suit)))"
+                "Logic": "(Has(Feather) and HorizontalAttack) or CanUse(Shuriken) or CanUse(Rolling Shuriken) or CanUse(Earth Spear) or CanUse(Chakram) or CanUse(Pistol) or (CanUse(Flare Gun) and OrbCount(1) and (Has(Anchor) or Has(Fish Suit))) or Has(Claydoll Suit)"
             },
             {
                 "Name": "[IT G-1] Backside Grail Hidden Coin Pot #2",
                 "ID": "field04G0g",
                 "LocationType": "Pot",
-                "Logic": "(Has(Feather) and HorizontalAttack) or CanUse(Shuriken) or CanUse(Rolling Shuriken) or CanUse(Earth Spear) or CanUse(Chakram) or CanUse(Pistol) or (CanUse(Flare Gun) and OrbCount(1) and (Has(Anchor) or Has(Fish Suit)))"
+                "Logic": "(Has(Feather) and HorizontalAttack) or CanUse(Shuriken) or CanUse(Rolling Shuriken) or CanUse(Earth Spear) or CanUse(Chakram) or CanUse(Pistol) or (CanUse(Flare Gun) and OrbCount(1) and (Has(Anchor) or Has(Fish Suit))) or Has(Claydoll Suit)"
             },
             {
                 "Name": "[IT E-2] Glossary in the Hot Spring (Scan)",
