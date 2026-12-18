@@ -92,12 +92,23 @@ def _has_tricky_spawn(entry: dict) -> bool:
     )
 
 
-def _load_enemy_glossary_logic() -> Tuple[Dict[str, str], Dict[str, str]]:
+def _load_enemy_glossary_entries() -> Dict[str, dict]:
     with resources.files(__package__ + ".data").joinpath(
         "EnemyGlossary.json"
     ).open("r", encoding="utf-8") as f:
         raw = json.load(f)
-    entries = {key: val for key, val in raw.items() if not key.startswith("_")}
+    return {key: val for key, val in raw.items() if not key.startswith("_")}
+
+
+# Raw EnemyGlossary.json entries, keyed like the World.json glossary ID. npc_doors
+# recomposes a few of them when NPC pockets add or replace spawn areas.
+ENEMY_GLOSSARY_ENTRIES: Dict[str, dict] = _load_enemy_glossary_entries()
+# World.json glossary ID (e.g. "enemyF11-3") -> LocationID; filled by _load_locations.
+ENEMY_GLOSSARY_LOCATION_IDS: Dict[str, "LocationID"] = {}
+
+
+def _load_enemy_glossary_logic() -> Tuple[Dict[str, str], Dict[str, str]]:
+    entries = ENEMY_GLOSSARY_ENTRIES
     base = {key: _compose_enemy_glossary_logic(val) for key, val in entries.items()}
     tricky = {
         key: _compose_enemy_glossary_logic(val, tricky=True)
@@ -170,6 +181,7 @@ def _load_locations() -> Dict[LocationID, LM2LocationDef]:
             bypass_parent_gate = False
             if logic.strip() == ENEMY_GLOSSARY_MARKER:
                 logic = ENEMY_GLOSSARY_LOGIC.get(loc.get("ID"), "False")
+                ENEMY_GLOSSARY_LOCATION_IDS[loc.get("ID")] = loc_id
                 tricky_logic = tricky_logic or ENEMY_GLOSSARY_TRICKY_LOGIC.get(loc.get("ID"))
                 bypass_parent_gate = True
 
@@ -552,7 +564,10 @@ AREA_DISPLAY_NAME: Dict[AreaID, str] = {
     AreaID.TSNeckEntrance: "Takamagahara Shrine",
     AreaID.TSBottom: "Takamagahara Shrine",
     AreaID.TSBlood: "Takamagahara Shrine",
+    AreaID.TSRaijinFujin: "Takamagahara Shrine",
+    AreaID.TSCorridor: "Takamagahara Shrine",
     AreaID.HL: "Heaven's Labyrinth",
+    AreaID.HLSG: "Heaven's Labyrinth",
     AreaID.HLGate: "Heaven's Labyrinth",
     AreaID.HLSpun: "Heaven's Labyrinth",
     AreaID.HLCog: "Heaven's Labyrinth",

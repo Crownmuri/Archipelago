@@ -124,7 +124,10 @@ _REGIONS_BY_ID = {
         "TSNeckEntrance": "Takamagahara Shrine Neck Entrance",
         "TSBottom": "Takamagahara Shrine Bottom",
         "TSBlood": "Takamagahara Shrine Blood",
+        "TSRaijinFujin": "Takamagahara Shrine Raijin and Fujin's Room",
+        "TSCorridor": "Takamagahara Shrine Corridor",
         "HL": "Heavens Labyrinth",
+        "HLSG": "Heavens Labyrinth Soul Gate",
         "HLGate": "Heavens Labyrinth Gate",
         "HLSpun": "Heavens Labyrinth Spun",
         "HLCog": "Heavens Labyrinth Cog",
@@ -475,8 +478,11 @@ class PlayerStateAdapter:
             area_id = AreaID[normalized]
             return self._can_reach_by_area_id(area_id)
         except KeyError:
-            # Check if it's a specific location name instead of area
-            # Some logic checks might use location names
+            # NPC pockets (npc_entrances only) are regions without an AreaID.
+            world = self.multiworld.worlds[self.player]
+            pocket = (getattr(world, "npc_pocket_regions", None) or {}).get(normalized)
+            if pocket is not None:
+                return self.state.can_reach(pocket, "Region", self.player)
             _log(f"[LM2 LOGIC WARNING] Unknown area: {area_name} (normalized: {normalized})")
             return False
     

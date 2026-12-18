@@ -1874,7 +1874,8 @@
             {
                 "ConnectionType": "Internal",
                 "ConnectingAreaID": "IBMain",
-                "Logic": "HorizontalAttack and (Has(Feather) or Has(Grapple Claw))"
+                "Logic": "HorizontalAttack and (Has(Feather) or Has(Grapple Claw))",
+                "TrickyLogic": "HorizontalAttack"
             },
             {
                 "Name": "Immortal Battlefield Right Door (H-4)",
@@ -2750,7 +2751,7 @@
                 "Name": "Icefire Treetop Under Ratatoskr Soul Gate (G-3)",
                 "ID": "f04GateN5",
                 "ConnectionType": "SoulGate",
-                "ConnectingAreaID": "HL",
+                "ConnectingAreaID": "HLSG",
                 "Logic": "(Has(Anchor) or Has(Fish Suit) or Has(Claydoll Suit)) and IsDead(Ratatoskr 3) and (GuardianKills(3) or Setting(Random Soul Gates))"
             }
         ]
@@ -3298,7 +3299,7 @@
             {
                 "ConnectionType": "Internal",
                 "ConnectingAreaID": "SotFGGrail",
-                "Logic": "CanWarp or HorizontalAttack"
+                "Logic": "True"
             },
             {
                 "ConnectionType": "Internal",
@@ -3329,7 +3330,7 @@
             {
                 "Name": "Rapier Puzzle Reward",
                 "LocationType": "FreeStanding",
-                "Logic": "True"
+                "Logic": "HorizontalAttack or (CanReach(SotFGLeft) and CanWarp)"
             },
             {
                 "Name": "[SFG B-5] Weapon Vault Item Pot",
@@ -3378,7 +3379,7 @@
             {
                 "ConnectionType": "Internal",
                 "ConnectingAreaID": "SotFGMain",
-                "Logic": "HorizontalAttack or Start(SotFGGrail)"
+                "Logic": "True"
             }
         ]
     },
@@ -3460,12 +3461,12 @@
             {
                 "ConnectionType": "Internal",
                 "ConnectingAreaID": "SotFGMain",
-                "Logic": "True"
+                "Logic": "CanWarp or HorizontalAttack"
             },
             {
                 "ConnectionType": "Internal",
                 "ConnectingAreaID": "SotFGGrail",
-                "Logic": "CanWarp or HorizontalAttack"
+                "Logic": "CanWarp"
             },
             {
                 "Name": "Shrine of the Frost Giants Bergelmir Gate (B-4)",
@@ -4005,16 +4006,6 @@
                 "Logic": "True"
             },
             {
-                "Name": "Raijin and Fujin",
-                "LocationType": "Miniboss",
-                "Logic": "Has(Mjolnir) and OrbCount(1)",
-                "HardLogic": "True",
-                "Item": {
-                    "Name": "Raijin and Fujin",
-                    "IsRequired": true
-                }
-            },
-            {
                 "Name": "[TS C-5] Spinning Platforms Left Item Pot",
                 "ID": "field08C4",
                 "LocationType": "Pot",
@@ -4063,12 +4054,6 @@
                 "Logic": "HorizontalAttack"
             },
             {
-                "Name": "[TS F-3] Raijin and Fujin's Item Pot",
-                "ID": "field08F2",
-                "LocationType": "Pot",
-                "Logic": "CanKill(Raijin and Fujin) or CanWarp"
-            },
-            {
                 "Name": "[TS] Enemy Glossary (Edimmu)",
                 "ID": "enemyF12-1",
                 "LocationType": "Glossary",
@@ -4105,18 +4090,6 @@
                 "Logic": "@EnemyGlossary"
             },
             {
-                "Name": "[TS E-3] Glossary in Raijin and Fujin's Room",
-                "ID": "field08RG1",
-                "LocationType": "Glossary",
-                "Logic": "CanKill(Raijin and Fujin) or CanWarp"
-            },
-            {
-                "Name": "[TS E-6] Glossary in Wall Flared Before Daji",
-                "ID": "field08RG2",
-                "LocationType": "Glossary",
-                "Logic": "CanUse(Flare Gun)"
-            },
-            {
                 "Name": "[TS D-4] Glossary in Bottom-Right Breakable Wall",
                 "ID": "field08RG3",
                 "LocationType": "Glossary",
@@ -4132,7 +4105,7 @@
         "Exits": [
             {
                 "ConnectionType": "Internal",
-                "ConnectingAreaID": "TSBottom",
+                "ConnectingAreaID": "TSCorridor",
                 "Logic": "Has(Katana) or CanUse(Earth Spear) or CanUse(Bomb) or Start(TSLeft)"
             },
             {
@@ -4144,6 +4117,11 @@
                 "ConnectionType": "Internal",
                 "ConnectingAreaID": "TSEntrance",
                 "Logic": "Has(Leather Whip) or (Has(Knife) and Has(Gauntlet) and Has(Vajra) and Has(Spaulder)) or Has(Axe) or Has(Katana) or CanUse(Earth Spear) or CanUse(Caltrops) or CanUse(Bomb) or (CanUse(Flare Gun) and HorizontalAttack)"
+            },
+            {
+                "ConnectionType": "Internal",
+                "ConnectingAreaID": "TSRaijinFujin",
+                "Logic": "True"
             }
         ]
     },
@@ -4214,6 +4192,35 @@
         ]
     },
     {
+        "ID": "TSRaijinFujin",
+        "Name": "Takamagahara Shrine Raijin and Fujin's Room",
+        "Locations": [
+            {
+                "Name": "[TS E-3] Glossary in Raijin and Fujin's Room",
+                "ID": "field08RG1",
+                "LocationType": "Glossary",
+                "Logic": "CanReach(TSMain) or CanWarp or CanKill(Raijin and Fujin)"
+            },
+            {
+                "Name": "[TS F-3] Raijin and Fujin's Item Pot",
+                "ID": "field08F2",
+                "LocationType": "Pot",
+                "Logic": "CanReach(TSNeck) or CanWarp or CanKill(Raijin and Fujin)"
+            },
+            {
+                "Name": "Raijin and Fujin",
+                "LocationType": "Miniboss",
+                "Logic": "Has(Mjolnir) and OrbCount(1)",
+                "HardLogic": "True",
+                "Item": {
+                    "Name": "Raijin and Fujin",
+                    "IsRequired": true
+                }
+            }
+        ],
+        "Exits": []
+    },
+    {
         "ID": "TSNeck",
         "Name": "Takamagahara Shrine Neck (F-3)",
         "Locations": [
@@ -4233,6 +4240,11 @@
             {
                 "ConnectionType": "Internal",
                 "ConnectingAreaID": "TSNeckEntrance",
+                "Logic": "True"
+            },
+            {
+                "ConnectionType": "Internal",
+                "ConnectingAreaID": "TSRaijinFujin",
                 "Logic": "True"
             }
         ]
@@ -4257,8 +4269,8 @@
         ]
     },
     {
-        "ID": "TSBottom",
-        "Name": "Takamagahara Shrine Bottom",
+        "ID": "TSCorridor",
+        "Name": "Takamagahara Shrine Corridor",
         "Locations": [
             {
                 "Name": "Crystal Skull Chest TS",
@@ -4266,9 +4278,22 @@
                 "Logic": "Has(Life Sigil) and (Has(Feather) or CanWarp) and HorizontalAttack"
             },
             {
-                "Name": "Egg of Creation Chest",
-                "LocationType": "Chest",
-                "Logic": "IsDead(Daji) and Has(Feather)"
+                "Name": "[TS D-6] Breakable Pillar Coin Pot",
+                "ID": "field08D5",
+                "LocationType": "Pot",
+                "Logic": "True"
+            },
+            {
+                "Name": "[TS D-6] NPC Glossary (Amenotokotachi)",
+                "ID": "talk42",
+                "LocationType": "Glossary",
+                "Logic": "True"
+            },
+            {
+                "Name": "[TS E-6] Glossary in Wall Flared Before Daji",
+                "ID": "field08RG2",
+                "LocationType": "Glossary",
+                "Logic": "CanUse(Flare Gun)"
             },
             {
                 "Name": "Daji",
@@ -4281,17 +4306,34 @@
                 }
             },
             {
-                "Name": "[TS D-6] Breakable Pillar Coin Pot",
-                "ID": "field08D5",
-                "LocationType": "Pot",
-                "Logic": "True"
+                "Name": "Egg of Creation Chest",
+                "LocationType": "Chest",
+                "Logic": "IsDead(Daji) and Has(Feather)"
             },
             {
                 "Name": "[TS D-7] Upper Corridor Coin Pot",
                 "ID": "field08D6g",
                 "LocationType": "Pot",
                 "Logic": "HorizontalAttack"
+            }
+        ],
+        "Exits": [
+            {
+                "ConnectionType": "Internal",
+                "ConnectingAreaID": "TSMain",
+                "Logic": "True"
             },
+            {
+                "ConnectionType": "Internal",
+                "ConnectingAreaID": "TSBottom",
+                "Logic": "Start(TSLeft) or Glitch(Costume Clip) or CanUse(Shuriken) or CanUse(Rolling Shuriken) or CanUse(Earth Spear) or CanUse(Caltrops) or CanUse(Chakram) or CanUse(Bomb) or MeleeAttack"
+            }
+        ]
+    },
+    {
+        "ID": "TSBottom",
+        "Name": "Takamagahara Shrine Bottom",
+        "Locations": [
             {
                 "Name": "[TS D-7] Stacked Item Pot",
                 "ID": "field08D6f",
@@ -4309,19 +4351,13 @@
                 "ID": "talk41",
                 "LocationType": "Glossary",
                 "Logic": "True"
-            },
-            {
-                "Name": "[TS D-6] NPC Glossary (Amenotokotachi)",
-                "ID": "talk42",
-                "LocationType": "Glossary",
-                "Logic": "True"
             }
         ],
         "Exits": [
             {
                 "ConnectionType": "Internal",
-                "ConnectingAreaID": "TSMain",
-                "Logic": "True"
+                "ConnectingAreaID": "TSCorridor",
+                "Logic": "Start(TSLeft) or CanWarp or Glitch(Costume Clip) or CanUse(Shuriken) or CanUse(Rolling Shuriken) or CanUse(Earth Spear) or CanUse(Caltrops) or CanUse(Chakram) or CanUse(Bomb) or MeleeAttack"
             },
             {
                 "Name": "Takamagahara Shrine Bottom Gate (C-7)",
@@ -4477,12 +4513,6 @@
                 "Logic": "HorizontalAttack"
             },
             {
-                "Name": "[HL E-5] Soul Gate Hidden Item Pot",
-                "ID": "field09E1",
-                "LocationType": "Pot",
-                "Logic": "True"
-            },
-            {
                 "Name": "[HL] Enemy Glossary (Harpy)",
                 "ID": "enemyF09-4",
                 "LocationType": "Glossary",
@@ -4579,11 +4609,35 @@
                 "Logic": "CanWarp"
             },
             {
+                "ConnectionType": "Internal",
+                "ConnectingAreaID": "HLSG",
+                "Logic": "HorizontalAttack"
+            }
+        ]
+    },
+    {
+        "ID": "HLSG",
+        "Name": "Heavens Labyrinth Soul Gate",
+        "Locations": [
+            {
+                "Name": "[HL E-5] Soul Gate Hidden Item Pot",
+                "ID": "field09E1",
+                "LocationType": "Pot",
+                "Logic": "True"
+            }
+        ],
+        "Exits": [
+            {
                 "Name": "Heavens Labyrinth Soul Gate (E-5)",
                 "ID": "f09GateN5",
                 "ConnectionType": "SoulGate",
                 "ConnectingAreaID": "ITRight",
                 "Logic": "GuardianKills(3) or Setting(Random Soul Gates)"
+            },
+            {
+                "ConnectionType": "Internal",
+                "ConnectingAreaID": "HL",
+                "Logic": "True"
             }
         ]
     },
@@ -4681,6 +4735,11 @@
                 "ConnectionType": "Internal",
                 "ConnectingAreaID": "HLStatue",
                 "Logic": "IsDead(Scylla)"
+            },
+            {
+                "ConnectionType": "Internal",
+                "ConnectingAreaID": "HLSG",
+                "Logic": "HorizontalAttack"
             }
         ]
     },
@@ -5344,12 +5403,6 @@
                 "Logic": "True"
             },
             {
-                "Name": "[DSLM B-2] NPC Glossary (Nun)",
-                "ID": "talk56",
-                "LocationType": "Glossary",
-                "Logic": "Has(Feather)"
-            },
-            {
                 "Name": "[DSLM C-2] NPC Glossary (Kero)",
                 "ID": "talk58",
                 "LocationType": "Glossary",
@@ -5474,10 +5527,16 @@
                 "Logic": "Has(Feather)"
             },
             {
+                "Name": "[DSLM B-2] NPC Glossary (Nun)",
+                "ID": "talk56",
+                "LocationType": "Glossary",
+                "Logic": "Has(Feather)"
+            },
+            {
                 "Name": "[DSLM B-3] NPC Glossary (Amunet)",
                 "ID": "talk55",
                 "LocationType": "Glossary",
-                "Logic": "Has(Feather) or CanWarp"
+                "Logic": "HorizontalAttack or CanWarp"
             },
             {
                 "Name": "[DSLM B-2] Glossary in Visibly Breakable Wall",

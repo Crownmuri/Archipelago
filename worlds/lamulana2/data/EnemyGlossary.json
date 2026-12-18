@@ -152,6 +152,7 @@
             },
             "TSLeft",
             "TSBottom",
+            "TSCorridor",
             "HL",
             "HLStatue",
             "HLSpun",
@@ -691,7 +692,7 @@
             "TSMain",
             "TSLeft",
             {
-                "Area": "TSBottom",
+                "Area": "TSCorridor",
                 "Logic": "WorldLevel(2)"
             }
         ]
@@ -703,7 +704,8 @@
             "TSMain",
             "TSLeft",
             "TSNeck",
-            "TSBottom"
+            "TSBottom",
+            "TSCorridor"
         ]
     },
     "enemyF08-4": {
@@ -715,6 +717,10 @@
             {
                 "Area": "TSBottom",
                 "Logic": "HorizontalAttack"
+            },
+            {
+                "Area": "TSCorridor",
+                "Logic": "IsDead(Daji)"
             }
         ]
     },
@@ -728,7 +734,7 @@
                 "Logic": "Has(Knife) or Has(Katana) or Has(Rapier) or Has(Axe) or CanUse(Rolling Shuriken) or CanUse(Earth Spear) or CanUse(Caltrops) or CanUse(Bomb) or (Has(Leather Whip) and (Has(Spaulder) or Has(Vajra)))"
             },
             "TSLeft",
-            "TSBottom"
+            "TSCorridor"
         ]
     },
     "enemyF09-1": {
@@ -887,6 +893,10 @@
             {
                 "Area": "TSBottom",
                 "Logic": "WorldLevel(2)"
+            },
+            {
+                "Area": "TSCorridor",
+                "Logic": "WorldLevel(2)"
             }
         ]
     },
@@ -930,7 +940,10 @@
         "KillLogic": "True",
         "SpawnAreas": [
             "HoMLeft",
-            "HoMRight",
+            {
+                "Area": "HoMRight",
+                "Logic": "HorizontalAttack and WorldLevel(2)"
+            },
             "HoMAwoken",
             {
                 "Area": "HoMTop",
@@ -954,7 +967,10 @@
         "SpawnAreas": [
             "HoMTop",
             "HoMLeft",
-            "HoMRight",
+            {
+                "Area": "HoMRight",
+                "Logic": "HorizontalAttack"
+            },
             "HoMAwoken"
         ]
     },
@@ -1167,6 +1183,10 @@
             },
             {
                 "Area": "TSBottom",
+                "Logic": "WorldLevel(5)"
+            },
+            {
+                "Area": "TSCorridor",
                 "Logic": "WorldLevel(5)"
             },
             {

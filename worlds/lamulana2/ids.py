@@ -2855,6 +2855,9 @@ class AreaID(IntEnum):
     # --- Pot / Glossary sub-region ---
     HLStatue = 112
     HoMRight = 113
+    TSRaijinFujin = 114
+    TSCorridor = 115
+    HLSG = 116
 
 
 

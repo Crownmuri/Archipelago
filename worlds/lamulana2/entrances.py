@@ -496,9 +496,10 @@ _DUNGEON_GROUP: Dict[AreaID, str] = {
     AreaID.TSEntrance: "TS", AreaID.TSMain: "TS", AreaID.TSLeft: "TS",
     AreaID.TSNeck: "TS", AreaID.TSNeckEntrance: "TS",
     AreaID.TSBottom: "TS", AreaID.TSBlood: "TS",
+    AreaID.TSRaijinFujin: "TS", AreaID.TSCorridor: "TS",
     # Heaven's Labyrinth
     AreaID.HL: "HL", AreaID.HLGate: "HL", AreaID.HLSpun: "HL",
-    AreaID.HLCog: "HL", AreaID.HLStatue: "HL",
+    AreaID.HLCog: "HL", AreaID.HLStatue: "HL", AreaID.HLSG: "HL",
     # Valhalla
     AreaID.ValhallaMain: "Val", AreaID.ValhallaTop: "Val",
     AreaID.ValhallaTopRight: "Val",

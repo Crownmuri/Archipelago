@@ -206,6 +206,47 @@ def move_location_to_room(world, loc, region: Region, logic: str,
     loc.npc_room_region = region
 
 
+def _apply_pocket_enemy_spawns(world, all_locations: dict) -> None:
+    """Pocket "EnemyGlossary": [{ID, Logic, TrickyLogic?, Replaces?}].
+
+    An enemy that can be fought inside a pocket gets that pocket as an extra
+    spawn area (CanReach(<pocket ID>), resolved by logic_tree's pocket
+    fallback). "Replaces" drops a World.json spawn area that the pocket stands
+    in for. The enemy's EnemyGlossary.json entry is recomposed with the same
+    rules as the static one, so the location's tiers stay consistent.
+    """
+    from .locations import (ENEMY_GLOSSARY_ENTRIES, ENEMY_GLOSSARY_LOCATION_IDS,
+                            _compose_enemy_glossary_logic, _has_tricky_spawn)
+    extra: Dict[str, dict] = {}
+    for spec in NPC_POCKETS.values():
+        for eg in spec.get("EnemyGlossary", ()):
+            key = eg["ID"]
+            if key not in ENEMY_GLOSSARY_ENTRIES:
+                raise KeyError(f"NpcDoors.json pocket {spec['ID']}: unknown enemy glossary {key!r}")
+            entry = extra.setdefault(key, {**ENEMY_GLOSSARY_ENTRIES[key],
+                                           "SpawnAreas": list(ENEMY_GLOSSARY_ENTRIES[key]["SpawnAreas"])})
+            if eg.get("Replaces"):
+                before = len(entry["SpawnAreas"])
+                entry["SpawnAreas"] = [s for s in entry["SpawnAreas"]
+                                       if (s if isinstance(s, str) else s["Area"]) != eg["Replaces"]]
+                if len(entry["SpawnAreas"]) == before:
+                    raise KeyError(f"NpcDoors.json pocket {spec['ID']}: {key} has no spawn area {eg['Replaces']!r}")
+            spawn = {"Area": spec["ID"], "Logic": eg.get("Logic", entry.get("KillLogic", "True"))}
+            if eg.get("TrickyLogic"):
+                spawn["TrickyLogic"] = eg["TrickyLogic"]
+            entry["SpawnAreas"].append(spawn)
+    for key, entry in extra.items():
+        loc = all_locations.get(ENEMY_GLOSSARY_LOCATION_IDS.get(key))
+        if loc is None:          # enemy glossanity off: the location doesn't exist
+            continue
+        loc._base_logic_string = _compose_enemy_glossary_logic(entry)
+        loc._tricky_logic_string = (_compose_enemy_glossary_logic(entry, tricky=True)
+                                    if _has_tricky_spawn(entry) else None)
+        opt = getattr(world.options, "logic_difficulty", None)
+        level = int(opt.value if hasattr(opt, "value") else (opt or 0))
+        loc.apply_logic_difficulty(level)
+
+
 def create_npc_regions(world, regions: Dict[AreaID, Region], all_locations: dict):
     """Build the NPC rooms, door spots and moved locations.
 
@@ -355,6 +396,7 @@ def create_npc_regions(world, regions: Dict[AreaID, Region], all_locations: dict
             move_location_to_room(world, loc, pocket, entry.get("Logic", "True"),
                                   entry.get("TrickyLogic"), entry.get("HardLogic"))
     world.npc_pocket_regions = pockets
+    _apply_pocket_enemy_spawns(world, all_locations)
 
     # ── Door spots (vanilla: each leads into its own room) ────────────
     world.npc_door_entrances = {}

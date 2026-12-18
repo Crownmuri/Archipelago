@@ -81,7 +81,7 @@ def _can_reach_compiled(area_name: str, world) -> "Callable[[CollectionState], b
     try:
         area_id = AreaID[normalized]
     except KeyError:
-        return lambda state: False
+        return _can_reach_pocket_compiled(normalized, world)
 
     player = world.player
     # Use weakref to avoid preventing GC of the World/MultiWorld.
@@ -101,6 +101,23 @@ def _can_reach_compiled(area_name: str, world) -> "Callable[[CollectionState], b
             region = regions_by_area[area_id]
             _region_cache[0] = region
         return state.can_reach(region, "Region", player)
+
+    return rule
+
+
+def _can_reach_pocket_compiled(pocket_id: str, world) -> "Callable[[CollectionState], bool]":
+    """
+    CanReach(<NPC pocket ID>), e.g. CanReach(DSLMStars). Pockets are not AreaIDs
+    and only exist with npc_entrances on (world.npc_pocket_regions, built in
+    npc_doors.create_npc_regions); an unknown name stays False, as before.
+    """
+    player = world.player
+    world_ref = weakref.ref(world)
+
+    def rule(state: "CollectionState") -> bool:
+        w = world_ref()
+        region = (getattr(w, "npc_pocket_regions", None) or {}).get(pocket_id) if w else None
+        return region is not None and state.can_reach(region, "Region", player)
 
     return rule
 
