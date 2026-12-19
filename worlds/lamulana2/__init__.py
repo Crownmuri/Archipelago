@@ -1611,6 +1611,22 @@ class LaMulana2World(World):
     # Universal Tracker helpers
     # =============================================================================
 
+    def explain_rule(self, dest_name: str, state):
+        """/explain <location, region or entrance>
+        Shows the La-Mulana 2 logic behind it: each rule is green when met and
+        red when not, with [have/need] counts for count rules. Locations also
+        list the area gate and every way into their parent region."""
+        from .explain import explain_rule
+        return explain_rule(self, dest_name, state)
+
+    def explain_path(self, entrance, state):
+        from .explain import explain_path
+        return explain_path(self, entrance, state)
+
+    def explain_spot(self, location, state):
+        from .explain import explain_spot
+        return explain_spot(self, location, state)
+
     def _ut_passthrough(self) -> "dict | None":
         rgp = getattr(self.multiworld, "re_gen_passthrough", None)
         if not rgp:

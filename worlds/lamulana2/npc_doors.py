@@ -301,7 +301,8 @@ def create_npc_regions(world, regions: Dict[AreaID, Region], all_locations: dict
         for room_id, logic in homes:
             src = room_regions[room_id]
             ent = Entrance(world.player, f"{src.name} -> {name}", src)
-            ent.access_rule = LogicTree.parse(LogicTokeniser(logic).tokenise()).compile(world)
+            ent._logic_tree = LogicTree.parse(LogicTokeniser(logic).tokenise())  # UT /explain
+            ent.access_rule = ent._logic_tree.compile(world)
             src.exits.append(ent)
             ent.connect(shared)
         move_location_to_room(world, loc, shared, "True")

@@ -730,13 +730,6 @@ class LM2Options(PerGameCommonOptions):
     local_glossanity_percentage: LocalGlossanityPercentage
     oannesanity: Oannesanity
 
-    # Traps
-    trap_percentage: TrapPercentage
-    damage_trap_weight: DamageTrapWeight
-    dash_trap_weight: DashTrapWeight
-    ice_trap_weight: IceTrapWeight
-    knockback_trap_weight: KnockbackTrapWeight
-
     # Logic & Difficulty
     random_dissonance: RandomDissonance
     required_guardians: GuardianKills
@@ -776,6 +769,13 @@ class LM2Options(PerGameCommonOptions):
     infinite_starting_ammo: InfiniteStartingAmmo
     starting_money: StartingMoney
     starting_weights: StartingWeights
+
+    # Traps
+    trap_percentage: TrapPercentage
+    damage_trap_weight: DamageTrapWeight
+    dash_trap_weight: DashTrapWeight
+    ice_trap_weight: IceTrapWeight
+    knockback_trap_weight: KnockbackTrapWeight
 
     # Cosmetic
     item_chest_color: ItemChestColor
@@ -820,10 +820,6 @@ option_groups: List[OptionGroup] = [
         LocalGlossanityPercentage,
         Oannesanity,
     ]),
-    OptionGroup("Traps", [
-        TrapPercentage, DamageTrapWeight, DashTrapWeight, IceTrapWeight,
-        KnockbackTrapWeight,
-    ]),
     OptionGroup("Logic & Difficulty", [
         RandomDissonance, GuardianKills, ShuffleGuardianSouls, GuardianSpecificAnkhJewels,
         LogicDifficulty, GameDifficulty, EchidnaDifficulty, 
@@ -839,6 +835,10 @@ option_groups: List[OptionGroup] = [
     OptionGroup("Quality of Life", [
         AutoScan, AutoSkulls, GreedyCharon, PersistentInventory, InfiniteStartingAmmo,
         StartingMoney, StartingWeights,
+    ]),
+    OptionGroup("Traps", [
+        TrapPercentage, DamageTrapWeight, DashTrapWeight, IceTrapWeight,
+        KnockbackTrapWeight,
     ]),
     OptionGroup("Cosmetic", [
         ItemChestColor, FillerChestColor, APChestColor,
