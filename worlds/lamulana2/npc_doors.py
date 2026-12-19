@@ -73,6 +73,12 @@ NPC_DOOR_IDS: Dict[str, NpcDoorID] = {
     d["ID"]: NpcDoorID(i, d["ID"]) for i, d in enumerate(NPC_DOORS)
 }
 
+# Door spots whose pocket is a hard dead end.
+# Hades technically can escape but requires 5+ items, not safe as starting gate.
+DEAD_END_DOORS = frozenset({"MnemosyneDoor", "ThrymrDoor", "AlcyoneusDoor",
+                            "AnubisDoor", "OsirisDoor", "HadesDoor"})
+DEAD_END_DOOR_IDS = frozenset(NPC_DOOR_IDS[d] for d in DEAD_END_DOORS)
+
 # Xelpud's talk writes flag (5,2), which affects 1 entrance and 4 doors in VoD.
 # With NPC Doors shuffled, the NPCs become free to access but the locations stay gated.
 # With VoD start, Xelpud and Nebur are not shuffled to allow for subweapon ammo and gates.

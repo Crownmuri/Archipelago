@@ -13,6 +13,7 @@ from .locations import LocationType
 from .logic.logic_tokens import LogicTokeniser
 from .logic.logic_tree import LogicTree
 from .options import RandomSoulGateValue, RandomSoulGateValuePool
+from .npc_doors import DEAD_END_DOOR_IDS
 
 
 # ============================================================
@@ -116,6 +117,9 @@ DEAD_END_EXITS = {
     ExitID.fNibiru,
     ExitID.fP01Right,
 }
+# NPC door spots in dead-end pockets (npc_entrances). NpcDoorIDs start at 1000,
+# so they never collide with ExitID values.
+DEAD_END_EXITS |= DEAD_END_DOOR_IDS
 
 INACCESSIBLE_EXITS = {
     ExitID.fP02Left,
@@ -2674,10 +2678,65 @@ def _assign_npc_rooms(world, candidates: List[LM2Entrance], rng: random.Random,
         # drop a room, its locations would vanish from the seed.
         raise RuntimeError(f"[ER] npc_entrances: {len(rooms)} NPC rooms but only "
                            f"{len(pool)} room-capable entrances")
-    return list(zip(pool[:len(rooms)], rooms))
+
+    # ── No orphaned areas due to NPC doors ────────────────────────────────
+    # Rule: a gate may take an NPC door only while its own field keeps at least one
+    # other shuffled non-NPC door connection. Skipped gates are passed over, not
+    # re-weighted, so the dealing stays uniform among the legal entrances.
+    if mixed:
+        def _is_link(e):
+            return (not is_npc_door(e)
+                    and e.game_exit_id not in INACCESSIBLE_EXITS)
+
+        links = defaultdict(int)
+        for e in candidates:
+            if _is_link(e):
+                links[_exit_area(e)] += 1
+        chosen: List[LM2Entrance] = []
+        deferred: List[LM2Entrance] = []
+        for e in pool:
+            if len(chosen) == len(rooms):
+                break
+            if _is_link(e):
+                a = _exit_area(e)
+                if a is not None and links[a] <= 1:
+                    deferred.append(e)
+                    continue
+                links[a] -= 1
+            chosen.append(e)
+        if len(chosen) < len(rooms):
+            # Only possible with far more rooms than doors; orphan rather than
+            # drop a room (its locations would vanish).
+            short = len(rooms) - len(chosen)
+            _log(f"[ER] npc_entrances: {short} room(s) had to take an area's "
+                 f"last connection")
+            chosen += deferred[:short]
+    else:
+        chosen = pool[:len(rooms)]
+    pairs = list(zip(chosen, rooms))
+
+    # ── Xelpud never behind a Xelpud-gated entrance ───────────────────
+    # The four VoD tent door spots and f01Right need Talked to Xelpud, which
+    # only his own room grants -- a room there is a circular lock.
+    from .npc_doors import XELPUD_ROOM, XELPUD_GATED_DOORS, XELPUD_GATED_EXITS
+
+    def _xelpud_gated(e):
+        return (getattr(e, "npc_door_id", None) in XELPUD_GATED_DOORS
+                or e.game_exit_id in XELPUD_GATED_EXITS)
+
+    xroom = getattr(world, "npc_room_regions", {}).get(XELPUD_ROOM)
+    xi = next((i for i, (_, r) in enumerate(pairs) if r is xroom), None)
+    if xi is not None and _xelpud_gated(pairs[xi][0]):
+        swaps = [i for i, (e, _) in enumerate(pairs) if not _xelpud_gated(e)]
+        if swaps:
+            j = rng.choice(swaps)
+            (ex, rx), (ej, rj) = pairs[xi], pairs[j]
+            pairs[xi], pairs[j] = (ex, rj), (ej, rx)
+    return pairs
 
 
-def _pair_leftover_npc_doors(pool: List[LM2Entrance], rng: random.Random):
+def _pair_leftover_npc_doors(pool: List[LM2Entrance], rng: random.Random,
+                             starting_exit_ids: Optional[Set] = None):
     """Coupled mixed modes: pair every door spot not given a room with a
     compatible partner (npc_compatible: gate, door spot, walk-through door,
     ladder or unique transition), removing both from `pool` (mutated in place).
@@ -2688,16 +2747,29 @@ def _pair_leftover_npc_doors(pool: List[LM2Entrance], rng: random.Random):
     testing whether those old pool-size rules still matter). Prefers a partner from another dungeon. A door
     with no legal partner stays in neither list and is restored to its own
     room (the client's default for a door missing from npc_door_map).
+
+    Dead-end door spots (DEAD_END_DOOR_IDS) pick first and avoid starting-area
+    exits, inaccessible exits and other dead ends: this step runs BEFORE the
+    ReduceDeadEndStarts protection in the reachable-first pass, so without
+    this a start could get Anubis/Osiris/Hades/... as its only way out.
     """
     from .npc_doors import is_npc_door, npc_compatible
+    start_ids = starting_exit_ids or set()
     doors = [e for e in pool if is_npc_door(e)]
     rng.shuffle(doors)
+    doors.sort(key=lambda e: e.game_exit_id not in DEAD_END_DOOR_IDS)
     pairs = []
     for d in doors:
         if d not in pool:
             continue
         pool.remove(d)
         cands = [e for e in pool if npc_compatible(d, e)]
+        if d.game_exit_id in DEAD_END_DOOR_IDS:
+            safe = [e for e in cands
+                    if e.game_exit_id not in start_ids
+                    and e.game_exit_id not in INACCESSIBLE_EXITS
+                    and e.game_exit_id not in DEAD_END_EXITS]
+            cands = safe or [e for e in cands if e.game_exit_id not in start_ids] or cands
         far = [e for e in cands if not _same_dungeon(d, e)]
         partner = rng.choice(far or cands) if cands else None
         if partner is None:
@@ -2922,7 +2994,8 @@ def custom_structural_er(world) -> None:
             # Leftover door spots pair with npc_compatible partners first
             # (the reachable-first pass knows nothing about the type
             # restriction); the rest mixes as usual.
-            npc_pairs = _pair_leftover_npc_doors(pool, rng) if npc_on else []
+            npc_pairs = (_pair_leftover_npc_doors(pool, rng, starting_exit_ids)
+                         if npc_on else [])
             pairings = npc_pairs + _generate_pairings_reachable_first(
                 pool, rng, world, starting_exit_ids,
                 base_uf=base_uf)
@@ -2981,6 +3054,16 @@ def custom_structural_er(world) -> None:
             continue
 
         if not unreachable:
+            # Zero unreachable LOCATIONS is not enough: a location-less region
+            # on the goal path (Cliff, for the beat_the_game escape check) can
+            # still be orphaned, and nothing downstream re-checks the goal when
+            # soul gates are off -- the seed then dies after the fill with
+            # "Game appears as unbeatable".
+            if not _goal_reachable(world, swept_state):
+                if attempt < 5 or attempt % 25 == 0:
+                    _log(f"[ER] Attempt {attempt + 1}: all locations reachable "
+                         f"but goal unreachable, retrying...")
+                continue
             # Fully connected + viable cluster — the ideal outcome.
             if attempt > 0:
                 _log(f"[ER] Structural ER succeeded on attempt {attempt + 1} "
